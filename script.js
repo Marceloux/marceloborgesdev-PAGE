@@ -33,7 +33,7 @@ menuButton.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
 
   menuButton.setAttribute("aria-expanded", String(!isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+  menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Fechar menu");
   nav.classList.toggle("is-open", !isOpen);
   document.body.classList.toggle("menu-open", !isOpen);
 });
@@ -66,4 +66,76 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach((element) => observer.observe(element));
 } else {
   revealElements.forEach((element) => element.classList.add("is-visible"));
+}
+
+// Animação em cascata: cards do mesmo grupo entram um após o outro
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if (!reducedMotion) {
+  const groups = [
+    ".service-grid",
+    ".process-grid",
+    ".portfolio-grid",
+    ".benefit-list",
+  ];
+  groups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((group) => {
+      group.querySelectorAll(".reveal").forEach((element, index) => {
+        element.style.transitionDelay = `${Math.min(index * 90, 360)}ms`;
+      });
+    });
+  });
+}
+
+// Barra de progresso do scroll
+const scrollProgress = document.getElementById("scroll-progress");
+let progressTicking = false;
+
+const updateProgress = () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+  scrollProgress.style.width = `${progress}%`;
+  progressTicking = false;
+};
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (progressTicking) return;
+    progressTicking = true;
+    requestAnimationFrame(updateProgress);
+  },
+  { passive: true },
+);
+updateProgress();
+
+// Tilt 3D nos cards — reage ao mouse, só em dispositivos com mouse
+// e sem preferência por movimento reduzido
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+if (finePointer.matches && !reducedMotion) {
+  document.querySelectorAll("[data-tilt]").forEach((element) => {
+    const base = element.getAttribute("data-tilt-base") || "";
+    const desktopOnly = element.hasAttribute("data-tilt-desktop-only");
+    let rafId = null;
+
+    element.addEventListener("mousemove", (event) => {
+      if (desktopOnly && window.innerWidth <= 900) return;
+      const rect = element.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        element.style.transform =
+          `${base} rotateY(${x * 8}deg) rotateX(${y * -8}deg)`.trim();
+      });
+    });
+
+    element.addEventListener("mouseleave", () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      element.style.transform = "";
+    });
+  });
 }

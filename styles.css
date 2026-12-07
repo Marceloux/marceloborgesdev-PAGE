@@ -1,23 +1,23 @@
 :root {
-  --background: #050505;
-  --background-soft: #0a0a0d;
-  --surface: #0d0d12;
-  --surface-hover: #111118;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(139, 92, 246, 0.36);
-  --text: #f7f7fb;
-  --muted: #9da6ba;
-  --muted-light: #c4c9d5;
-  --purple: #8357ff;
-  --purple-light: #a78bfa;
-  --purple-dark: #5b29e8;
-  --cyan: #35c8ba;
+  --background: #04070f;
+  --background-soft: #070d1d;
+  --surface: #0a1226;
+  --surface-hover: #0e1830;
+  --border: rgba(148, 197, 255, 0.1);
+  --border-strong: rgba(47, 123, 255, 0.4);
+  --text: #f4f8ff;
+  --muted: #9db1d0;
+  --muted-light: #c6d4ea;
+  --blue: #2f7bff;
+  --blue-light: #7db4ff;
+  --blue-dark: #0b4fd6;
+  --cyan: #38bdf8;
   --whatsapp: #12c86a;
   --container: 1180px;
   --radius-lg: 30px;
   --radius-md: 22px;
   --radius-sm: 16px;
-  --shadow-purple: 0 20px 65px rgba(103, 52, 255, 0.22);
+  --shadow-blue: 0 20px 65px rgba(47, 123, 255, 0.22);
 }
 
 * {
@@ -32,7 +32,7 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at 77% 8%, rgba(111, 66, 255, 0.08), transparent 23rem),
+    radial-gradient(circle at 77% 8%, rgba(47, 123, 255, 0.1), transparent 23rem),
     var(--background);
   color: var(--text);
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -66,6 +66,18 @@ svg {
   overflow: hidden;
 }
 
+/* Barra de progresso do scroll */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
 .header {
   position: fixed;
   z-index: 50;
@@ -81,7 +93,7 @@ svg {
 
 .header.is-scrolled {
   border-bottom-color: var(--border);
-  background: rgba(5, 5, 5, 0.78);
+  background: rgba(4, 7, 15, 0.78);
   backdrop-filter: blur(18px);
 }
 
@@ -107,9 +119,9 @@ svg {
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
-  background: linear-gradient(145deg, #9d79ff 0%, #7439f3 55%, #511eca 100%);
+  background: linear-gradient(145deg, #5ea2ff 0%, #2f7bff 55%, #0b4fd6 100%);
   box-shadow:
-    0 10px 30px rgba(126, 72, 255, 0.38),
+    0 10px 30px rgba(47, 123, 255, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   font-size: 18px;
 }
@@ -138,7 +150,7 @@ svg {
   left: 0;
   width: 0;
   height: 1px;
-  background: var(--purple-light);
+  background: var(--blue-light);
   content: "";
   transition: width 160ms ease;
 }
@@ -153,10 +165,10 @@ svg {
 
 .nav__cta {
   padding: 12px 18px;
-  border: 1px solid rgba(147, 104, 255, 0.32);
+  border: 1px solid rgba(125, 180, 255, 0.35);
   border-radius: 999px;
-  background: rgba(131, 87, 255, 0.09);
-  color: #ded4ff;
+  background: rgba(47, 123, 255, 0.1);
+  color: #cfe4ff;
   font-size: 13px;
   font-weight: 600;
   transition:
@@ -167,8 +179,8 @@ svg {
 
 .nav__cta:hover {
   transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.62);
-  background: rgba(131, 87, 255, 0.16);
+  border-color: rgba(125, 180, 255, 0.65);
+  background: rgba(47, 123, 255, 0.18);
 }
 
 .menu-button {
@@ -197,22 +209,35 @@ svg {
   position: relative;
   min-height: 100vh;
   padding: 172px 0 86px;
+  overflow: hidden;
 }
 
 .hero::before {
   position: absolute;
   inset: 0;
+  z-index: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    linear-gradient(rgba(125, 180, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 180, 255, 0.03) 1px, transparent 1px);
   background-size: 62px 62px;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 82%);
   content: "";
   pointer-events: none;
 }
 
+/* Canvas 3D do hero */
+#hero-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .hero__glow {
   position: absolute;
+  z-index: 0;
   border-radius: 50%;
   filter: blur(110px);
   pointer-events: none;
@@ -223,7 +248,8 @@ svg {
   right: -120px;
   width: 390px;
   height: 390px;
-  background: rgba(117, 63, 255, 0.13);
+  background: rgba(47, 123, 255, 0.16);
+  animation: drift-one 14s ease-in-out infinite alternate;
 }
 
 .hero__glow--two {
@@ -231,7 +257,18 @@ svg {
   left: -170px;
   width: 340px;
   height: 340px;
-  background: rgba(49, 190, 181, 0.07);
+  background: rgba(56, 189, 248, 0.09);
+  animation: drift-two 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift-one {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-60px, 40px) scale(1.12); }
+}
+
+@keyframes drift-two {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(70px, -30px) scale(1.08); }
 }
 
 .hero__grid {
@@ -251,7 +288,7 @@ svg {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.025);
-  color: #a98bff;
+  color: #8ec2ff;
   font-size: 12px;
   font-weight: 600;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
@@ -262,7 +299,13 @@ svg {
   height: 7px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 13px rgba(53, 200, 186, 0.75);
+  box-shadow: 0 0 13px rgba(56, 189, 248, 0.8);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.65; }
 }
 
 .hero__title {
@@ -276,9 +319,16 @@ svg {
 
 .hero__title span {
   display: block;
-  background: linear-gradient(93deg, #a18cff 0%, #7a55ef 48%, #a58cff 100%);
+  background: linear-gradient(93deg, #8ec2ff 0%, #2f7bff 45%, #38bdf8 75%, #8ec2ff 100%);
+  background-size: 220% 100%;
   background-clip: text;
   color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 0% 0; }
+  to { background-position: 220% 0; }
 }
 
 .hero__description {
@@ -319,9 +369,9 @@ svg {
   position: relative;
   min-width: 330px;
   overflow: hidden;
-  background: linear-gradient(95deg, #6157f5 0%, #7d42f0 55%, #8a36e9 100%);
+  background: linear-gradient(95deg, #0b4fd6 0%, #2f7bff 55%, #38bdf8 100%);
   box-shadow:
-    0 14px 42px rgba(111, 62, 246, 0.33),
+    0 14px 42px rgba(47, 123, 255, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
@@ -337,7 +387,7 @@ svg {
 .button--primary:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 20px 52px rgba(111, 62, 246, 0.43),
+    0 20px 52px rgba(47, 123, 255, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
@@ -370,6 +420,31 @@ svg {
   min-height: 520px;
 }
 
+.hero-3d-hint {
+  position: absolute;
+  z-index: 5;
+  bottom: -8px;
+  left: 50%;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(125, 180, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(4, 7, 15, 0.72);
+  color: #8ec2ff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  transform: translateX(-50%);
+  animation: hint-float 3.2s ease-in-out infinite;
+}
+
+@keyframes hint-float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
 .browser-card {
   position: absolute;
   z-index: 2;
@@ -377,14 +452,15 @@ svg {
   right: 5px;
   width: 470px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(125, 180, 255, 0.14);
   border-radius: 24px;
-  background: #0c0c11;
+  background: #0a1122;
   box-shadow:
     0 36px 100px rgba(0, 0, 0, 0.62),
-    0 0 0 1px rgba(131, 87, 255, 0.05),
-    0 0 90px rgba(107, 59, 255, 0.12);
+    0 0 0 1px rgba(47, 123, 255, 0.06),
+    0 0 90px rgba(47, 123, 255, 0.16);
   transform: perspective(1200px) rotateY(-7deg) rotateX(2deg);
+  will-change: transform;
 }
 
 .browser-card__top {
@@ -394,7 +470,7 @@ svg {
   gap: 15px;
   padding: 0 17px;
   border-bottom: 1px solid var(--border);
-  background: #101016;
+  background: #0d1528;
 }
 
 .browser-card__dots {
@@ -410,7 +486,7 @@ svg {
 }
 
 .browser-card__dots span:first-child {
-  background: #794cf0;
+  background: #2f7bff;
 }
 
 .browser-card__address {
@@ -421,7 +497,7 @@ svg {
   padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 8px;
-  background: #0b0b10;
+  background: #0a1122;
   color: #62697a;
   font-size: 9px;
 }
@@ -430,8 +506,8 @@ svg {
   min-height: 390px;
   padding: 26px 28px 28px;
   background:
-    radial-gradient(circle at 76% 17%, rgba(120, 72, 255, 0.21), transparent 9rem),
-    linear-gradient(145deg, #060607, #0a0a0e);
+    radial-gradient(circle at 76% 17%, rgba(47, 123, 255, 0.22), transparent 9rem),
+    linear-gradient(145deg, #060a16, #0a1122);
 }
 
 .mini-header {
@@ -446,7 +522,7 @@ svg {
   height: 28px;
   place-items: center;
   border-radius: 8px;
-  background: linear-gradient(145deg, #9e7aff, #6224dc);
+  background: linear-gradient(145deg, #5ea2ff, #0b4fd6);
   font-size: 11px;
   font-weight: 800;
 }
@@ -472,9 +548,9 @@ svg {
 .mini-pill {
   display: inline-flex;
   padding: 5px 8px;
-  border: 1px solid rgba(163, 129, 255, 0.22);
+  border: 1px solid rgba(125, 180, 255, 0.25);
   border-radius: 99px;
-  color: #9b7df5;
+  color: #8ec2ff;
   font-size: 7px;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -502,7 +578,7 @@ svg {
   margin-top: 17px;
   padding: 0 15px;
   border-radius: 10px;
-  background: linear-gradient(90deg, #6858f6, #873dea);
+  background: linear-gradient(90deg, #0b4fd6, #38bdf8);
   font-size: 8px;
   font-weight: 700;
 }
@@ -525,7 +601,7 @@ svg {
 }
 
 .mini-stats strong {
-  color: #ad93ff;
+  color: #8ec2ff;
   font-size: 12px;
 }
 
@@ -537,8 +613,9 @@ svg {
 
 .visual-orbit {
   position: absolute;
-  border: 1px solid rgba(129, 83, 247, 0.13);
+  border: 1px solid rgba(47, 123, 255, 0.16);
   border-radius: 50%;
+  animation: orbit-spin 40s linear infinite;
 }
 
 .visual-orbit--one {
@@ -553,6 +630,13 @@ svg {
   right: -26px;
   width: 340px;
   height: 340px;
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .floating-card {
@@ -563,14 +647,15 @@ svg {
   align-items: center;
   gap: 10px;
   padding: 13px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(125, 180, 255, 0.14);
   border-radius: 15px;
-  background: rgba(14, 14, 20, 0.85);
+  background: rgba(10, 18, 38, 0.85);
   box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
   color: #949db0;
   font-size: 10px;
   line-height: 1.35;
   backdrop-filter: blur(14px);
+  animation: card-bob 5s ease-in-out infinite;
 }
 
 .floating-card strong {
@@ -586,8 +671,8 @@ svg {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 10px;
-  background: rgba(131, 87, 255, 0.14);
-  color: #a88cff;
+  background: rgba(47, 123, 255, 0.16);
+  color: #8ec2ff;
 }
 
 .floating-card__icon svg {
@@ -603,6 +688,12 @@ svg {
 .floating-card--mobile {
   right: -27px;
   bottom: 39px;
+  animation-delay: 1.4s;
+}
+
+@keyframes card-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
 }
 
 .hero__divider {
@@ -614,7 +705,7 @@ svg {
 .hero__divider span {
   display: block;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(125, 180, 255, 0.16), transparent);
 }
 
 .section {
@@ -637,7 +728,7 @@ svg {
 .eyebrow {
   display: inline-block;
   margin-bottom: 17px;
-  color: #9676f7;
+  color: #6ea8ff;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -666,14 +757,15 @@ svg {
 
 .section--services {
   background:
-    radial-gradient(circle at 18% 72%, rgba(115, 60, 241, 0.07), transparent 22rem),
-    #070708;
+    radial-gradient(circle at 18% 72%, rgba(47, 123, 255, 0.09), transparent 22rem),
+    #050a16;
 }
 
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+  perspective: 1200px;
 }
 
 .service-card {
@@ -683,11 +775,13 @@ svg {
   padding: 34px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(145deg, rgba(125, 180, 255, 0.05), rgba(125, 180, 255, 0.015));
   transition:
     transform 180ms ease,
     border-color 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+  will-change: transform;
 }
 
 .service-card::after {
@@ -697,23 +791,24 @@ svg {
   width: 210px;
   height: 210px;
   border-radius: 50%;
-  background: rgba(110, 62, 239, 0.1);
+  background: rgba(47, 123, 255, 0.12);
   content: "";
   filter: blur(48px);
 }
 
 .service-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(150, 113, 255, 0.28);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.052), rgba(255, 255, 255, 0.018));
+  border-color: rgba(125, 180, 255, 0.32);
+  background: linear-gradient(145deg, rgba(125, 180, 255, 0.07), rgba(125, 180, 255, 0.02));
+  box-shadow: 0 24px 60px rgba(47, 123, 255, 0.14);
 }
 
 .service-card--featured {
   border-color: var(--border-strong);
   background:
-    linear-gradient(145deg, rgba(117, 69, 246, 0.11), rgba(255, 255, 255, 0.02)),
-    #0b0b10;
-  box-shadow: 0 30px 80px rgba(83, 39, 204, 0.13);
+    linear-gradient(145deg, rgba(47, 123, 255, 0.13), rgba(255, 255, 255, 0.02)),
+    #0a1122;
+  box-shadow: 0 30px 80px rgba(11, 79, 214, 0.16);
 }
 
 .service-card__label {
@@ -721,10 +816,10 @@ svg {
   top: 20px;
   right: 20px;
   padding: 6px 9px;
-  border: 1px solid rgba(159, 127, 255, 0.24);
+  border: 1px solid rgba(125, 180, 255, 0.28);
   border-radius: 99px;
-  background: rgba(131, 87, 255, 0.11);
-  color: #b8a3ff;
+  background: rgba(47, 123, 255, 0.13);
+  color: #bcd8ff;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -748,10 +843,15 @@ svg {
   width: 58px;
   height: 58px;
   place-items: center;
-  border: 1px solid rgba(143, 101, 255, 0.18);
+  border: 1px solid rgba(125, 180, 255, 0.2);
   border-radius: 17px;
-  background: rgba(131, 87, 255, 0.1);
-  color: #aa8dff;
+  background: rgba(47, 123, 255, 0.12);
+  color: #8ec2ff;
+  transition: transform 200ms ease;
+}
+
+.service-card:hover .service-card__icon {
+  transform: scale(1.08) rotate(-4deg);
 }
 
 .service-card__icon svg {
@@ -795,12 +895,12 @@ svg {
   height: 7px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 11px rgba(53, 200, 186, 0.45);
+  box-shadow: 0 0 11px rgba(56, 189, 248, 0.5);
   content: "";
 }
 
 .section--benefits {
-  background: #050505;
+  background: #04070f;
 }
 
 .benefits {
@@ -820,7 +920,7 @@ svg {
   align-items: center;
   gap: 10px;
   margin-top: 30px;
-  color: #b89fff;
+  color: #8ec2ff;
   font-size: 13px;
   font-weight: 600;
 }
@@ -845,10 +945,17 @@ svg {
   gap: 22px;
   padding: 31px 0;
   border-bottom: 1px solid var(--border);
+  transition:
+    transform 180ms ease,
+    padding-left 180ms ease;
+}
+
+.benefit-item:hover {
+  padding-left: 10px;
 }
 
 .benefit-item > span {
-  color: #7957df;
+  color: #4f8ef7;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -869,16 +976,17 @@ svg {
 }
 
 .section--process {
-  border-block: 1px solid rgba(255, 255, 255, 0.055);
+  border-block: 1px solid rgba(125, 180, 255, 0.07);
   background:
-    radial-gradient(circle at 82% 5%, rgba(113, 64, 245, 0.085), transparent 24rem),
-    #08080a;
+    radial-gradient(circle at 82% 5%, rgba(47, 123, 255, 0.1), transparent 24rem),
+    #050a16;
 }
 
 .process-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
+  perspective: 1200px;
 }
 
 .process-card {
@@ -887,7 +995,16 @@ svg {
   padding: 27px 25px;
   border: 1px solid var(--border);
   border-radius: 19px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(125, 180, 255, 0.025);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+  will-change: transform;
+}
+
+.process-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(125, 180, 255, 0.3);
 }
 
 .process-card::before {
@@ -897,7 +1014,7 @@ svg {
   z-index: 2;
   width: 14px;
   height: 1px;
-  background: rgba(139, 92, 246, 0.35);
+  background: rgba(47, 123, 255, 0.4);
   content: "";
 }
 
@@ -910,10 +1027,10 @@ svg {
   width: 43px;
   height: 43px;
   place-items: center;
-  border: 1px solid rgba(142, 102, 248, 0.2);
+  border: 1px solid rgba(125, 180, 255, 0.22);
   border-radius: 13px;
-  background: rgba(131, 87, 255, 0.08);
-  color: #9c7af8;
+  background: rgba(47, 123, 255, 0.1);
+  color: #8ec2ff;
   font-size: 11px;
   font-weight: 700;
 }
@@ -931,7 +1048,7 @@ svg {
 }
 
 .section--about {
-  background: #050505;
+  background: #04070f;
 }
 
 .about {
@@ -944,6 +1061,7 @@ svg {
 .about__visual {
   display: flex;
   justify-content: center;
+  perspective: 1200px;
 }
 
 .portrait-card {
@@ -954,12 +1072,13 @@ svg {
   align-items: flex-end;
   overflow: hidden;
   padding: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(125, 180, 255, 0.12);
   border-radius: 30px;
   background:
-    radial-gradient(circle at 66% 28%, rgba(166, 126, 255, 0.33), transparent 9rem),
-    linear-gradient(145deg, #14101e 0%, #0b0a0e 60%, #080808 100%);
-  box-shadow: var(--shadow-purple);
+    radial-gradient(circle at 66% 28%, rgba(47, 123, 255, 0.35), transparent 9rem),
+    linear-gradient(145deg, #0d1830 0%, #0a1122 60%, #060a16 100%);
+  box-shadow: var(--shadow-blue);
+  will-change: transform;
 }
 
 .portrait-card::before {
@@ -970,10 +1089,10 @@ svg {
   width: 71%;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid rgba(166, 131, 255, 0.18);
+  border: 1px solid rgba(125, 180, 255, 0.2);
   border-radius: 50%;
   background:
-    linear-gradient(145deg, rgba(142, 91, 255, 0.26), rgba(85, 37, 199, 0.08));
+    linear-gradient(145deg, rgba(47, 123, 255, 0.28), rgba(11, 79, 214, 0.1));
   content: "";
   transform: translateX(-50%);
 }
@@ -985,9 +1104,10 @@ svg {
   width: 250px;
   height: 250px;
   border-radius: 50%;
-  background: rgba(120, 70, 255, 0.18);
+  background: rgba(47, 123, 255, 0.2);
   filter: blur(70px);
   transform: translateX(-50%);
+  animation: drift-one 12s ease-in-out infinite alternate;
 }
 
 .portrait-card__initials {
@@ -999,7 +1119,7 @@ svg {
   font-size: 96px;
   font-weight: 800;
   letter-spacing: -0.09em;
-  text-shadow: 0 20px 50px rgba(101, 55, 224, 0.55);
+  text-shadow: 0 20px 50px rgba(11, 79, 214, 0.6);
   transform: translateX(-53%);
 }
 
@@ -1013,7 +1133,7 @@ svg {
   padding: 17px 18px;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
-  background: rgba(5, 5, 7, 0.58);
+  background: rgba(4, 7, 15, 0.58);
   backdrop-filter: blur(13px);
 }
 
@@ -1048,6 +1168,16 @@ svg {
   background: rgba(255, 255, 255, 0.02);
   color: #aaaebe;
   font-size: 11px;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.about__tags span:hover {
+  transform: translateY(-2px);
+  border-color: rgba(125, 180, 255, 0.35);
+  color: #dbeafe;
 }
 
 .section--cta {
@@ -1058,13 +1188,13 @@ svg {
   position: relative;
   overflow: hidden;
   padding: 56px 60px;
-  border: 1px solid rgba(151, 112, 255, 0.22);
+  border: 1px solid rgba(125, 180, 255, 0.25);
   border-radius: 32px;
   background:
-    linear-gradient(115deg, rgba(93, 55, 221, 0.93), rgba(104, 50, 220, 0.78) 50%, rgba(65, 29, 156, 0.9)),
-    #652bda;
+    linear-gradient(115deg, rgba(11, 79, 214, 0.95), rgba(37, 99, 235, 0.8) 50%, rgba(8, 47, 120, 0.92)),
+    #0b4fd6;
   box-shadow:
-    0 28px 90px rgba(80, 32, 188, 0.27),
+    0 28px 90px rgba(11, 79, 214, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   text-align: center;
 }
@@ -1078,6 +1208,12 @@ svg {
   background-size: 44px 44px;
   mask-image: linear-gradient(90deg, transparent, #000, transparent);
   content: "";
+  animation: grid-pan 22s linear infinite;
+}
+
+@keyframes grid-pan {
+  from { background-position: 0 0; }
+  to { background-position: 176px 0; }
 }
 
 .cta-panel__glow {
@@ -1090,6 +1226,7 @@ svg {
   background: rgba(255, 255, 255, 0.13);
   filter: blur(90px);
   transform: translateX(-50%);
+  animation: drift-two 16s ease-in-out infinite alternate;
 }
 
 .cta-panel > * {
@@ -1098,7 +1235,7 @@ svg {
 }
 
 .cta-panel .eyebrow {
-  color: #d7ccff;
+  color: #cfe4ff;
 }
 
 .cta-panel h2 {
@@ -1116,13 +1253,13 @@ svg {
 .button--light {
   margin-top: 31px;
   background: #fff;
-  color: #4f24b8;
-  box-shadow: 0 14px 40px rgba(30, 12, 81, 0.3);
+  color: #0b4fd6;
+  box-shadow: 0 14px 40px rgba(4, 20, 60, 0.35);
 }
 
 .button--light:hover {
   transform: translateY(-3px);
-  box-shadow: 0 20px 45px rgba(30, 12, 81, 0.38);
+  box-shadow: 0 20px 45px rgba(4, 20, 60, 0.42);
 }
 
 .footer {
@@ -1147,7 +1284,7 @@ svg {
 
 .footer__contact {
   justify-self: end;
-  color: #a993f1;
+  color: #8ec2ff;
   font-size: 12px;
   font-weight: 600;
 }
@@ -1176,6 +1313,7 @@ svg {
   transition:
     transform 160ms ease,
     box-shadow 160ms ease;
+  animation: float-pulse 3.5s ease-in-out infinite;
 }
 
 .whatsapp-float:hover {
@@ -1188,17 +1326,27 @@ svg {
   fill: #fff;
 }
 
+@keyframes float-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(24px);
   transition:
-    opacity 600ms ease,
-    transform 600ms ease;
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Elementos com tilt 3D (JS) */
+[data-tilt] {
+  transform-style: preserve-3d;
 }
 
 @media (max-width: 1080px) {
@@ -1259,8 +1407,8 @@ svg {
     gap: 25px;
     padding: 92px 28px 45px;
     background:
-      radial-gradient(circle at 80% 15%, rgba(123, 68, 255, 0.18), transparent 16rem),
-      rgba(5, 5, 6, 0.98);
+      radial-gradient(circle at 80% 15%, rgba(47, 123, 255, 0.2), transparent 16rem),
+      rgba(4, 7, 15, 0.98);
     opacity: 0;
     pointer-events: none;
     transform: translateY(-12px);
@@ -1467,6 +1615,10 @@ svg {
     display: none;
   }
 
+  .hero-3d-hint {
+    display: none;
+  }
+
   .hero__divider {
     padding-top: 15px;
   }
@@ -1587,6 +1739,10 @@ svg {
     opacity: 1;
     transform: none;
   }
+
+  #hero-3d {
+    display: none;
+  }
 }
 
 
@@ -1602,7 +1758,7 @@ svg {
   font-size: 19px;
 }
 
-/* Bibi — profissional digital */
+/* Bibi — profissional digital (verde WhatsApp mantido como identidade da Bibi) */
 .bibi-panel {
   position: relative;
   overflow: hidden;
@@ -1613,6 +1769,14 @@ svg {
     radial-gradient(circle at 85% 10%, rgba(37, 211, 102, 0.14), transparent 22rem),
     linear-gradient(145deg, #0c100d, #080908);
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+  will-change: transform;
+}
+
+.bibi-panel:hover {
+  border-color: rgba(37, 211, 102, 0.45);
 }
 
 .bibi-panel .eyebrow {
@@ -1690,6 +1854,7 @@ svg {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+  perspective: 1200px;
 }
 
 .portfolio-card {
@@ -1700,7 +1865,17 @@ svg {
   padding: 34px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(145deg, rgba(125, 180, 255, 0.05), rgba(125, 180, 255, 0.015));
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+  will-change: transform;
+}
+
+.portfolio-card:hover {
+  border-color: rgba(125, 180, 255, 0.32);
+  box-shadow: 0 24px 60px rgba(47, 123, 255, 0.14);
 }
 
 .portfolio-card h3 {
@@ -1721,10 +1896,10 @@ svg {
   display: inline-flex;
   align-self: flex-start;
   padding: 6px 9px;
-  border: 1px solid rgba(159, 127, 255, 0.24);
+  border: 1px solid rgba(125, 180, 255, 0.28);
   border-radius: 99px;
-  background: rgba(131, 87, 255, 0.11);
-  color: #b8a3ff;
+  background: rgba(47, 123, 255, 0.13);
+  color: #bcd8ff;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1735,13 +1910,13 @@ svg {
   align-items: center;
   gap: 8px;
   margin-top: 24px;
-  color: #b89fff;
+  color: #8ec2ff;
   font-size: 13px;
   font-weight: 600;
 }
 
 .portfolio-card__link:hover {
-  color: #d3c5ff;
+  color: #d3e6ff;
 }
 
 /* Foto no cartão Sobre */
