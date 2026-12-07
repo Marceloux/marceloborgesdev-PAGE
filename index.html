@@ -25,6 +25,8 @@
     <meta name="twitter:image" content="https://www.marceloborgesdev.com.br/og-image.jpg" />
 
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-512.png" sizes="512x512" type="image/png" />
+    <link rel="apple-touch-icon" href="./favicon-512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -61,6 +63,7 @@
             <a href="#servicos">Serviços</a>
             <a href="#projetos">Projetos</a>
             <a href="#bibi">Bibi</a>
+            <a href="#teste-bibi">Teste a Bibi</a>
             <a href="#processo">Processo</a>
             <a href="#sobre">Sobre</a>
             <a class="nav__cta" data-whatsapp href="#">Falar no WhatsApp</a>
@@ -280,6 +283,80 @@
               >
                 Quero conhecer a Bibi
               </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--teste-bibi" id="teste-bibi">
+          <div class="container teste-bibi">
+            <div class="teste-bibi__intro reveal">
+              <span class="eyebrow">TESTE A BIBI</span>
+              <h2>Teste a Bibi agora, sem sair daqui.</h2>
+              <p>
+                Esta é uma demonstração da Bibi, a profissional digital da MFB
+                Tech. Pergunte o preço, peça para agendar um horário ou tire uma
+                dúvida — as respostas aqui são simuladas, só para você ver como
+                ela conversa.
+              </p>
+              <ul class="teste-bibi__points">
+                <li>Responde na hora, 24h por dia</li>
+                <li>Agenda horários e qualifica o cliente</li>
+                <li>Passa para o humano quando precisa</li>
+              </ul>
+              <a
+                class="button button--whatsapp"
+                data-whatsapp
+                data-whatsapp-message="Olá, Marcelo! Testei a Bibi no seu site e quero conversar com ela de verdade no WhatsApp."
+                href="#"
+              >
+                Falar com a Bibi de verdade
+              </a>
+              <p class="teste-bibi__note">
+                Demonstração — respostas simuladas. Nada aqui agenda de verdade:
+                para agendar ou fechar, fale no WhatsApp.
+              </p>
+            </div>
+
+            <div class="phone-mockup reveal" aria-label="Demonstração de conversa com a Bibi">
+              <div class="phone-mockup__frame">
+                <div class="phone-mockup__notch" aria-hidden="true"></div>
+                <div class="chat">
+                  <div class="chat__header">
+                    <span class="chat__avatar" aria-hidden="true">B</span>
+                    <span class="chat__who">
+                      <strong>Bibi</strong>
+                      <span class="chat__status">
+                        <span class="chat__status-dot"></span> online
+                      </span>
+                    </span>
+                    <span class="chat__demo">Demonstração</span>
+                  </div>
+
+                  <div class="chat__body" id="bibi-chat" aria-live="polite"></div>
+
+                  <div class="chat__chips">
+                    <button type="button" data-chip>Quanto custa a Bibi?</button>
+                    <button type="button" data-chip>Quero um site</button>
+                    <button type="button" data-chip>Agendar horário</button>
+                  </div>
+
+                  <form class="chat__input" id="bibi-chat-form">
+                    <label class="sr-only" for="bibi-chat-text">Digite sua mensagem</label>
+                    <input
+                      id="bibi-chat-text"
+                      type="text"
+                      placeholder="Digite sua mensagem..."
+                      autocomplete="off"
+                      maxlength="200"
+                    />
+                    <button type="submit" aria-label="Enviar mensagem">
+                      <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M2.5 21.5 22 12 2.5 2.5 2.5 9.5 15.5 12 2.5 14.5Z"/>
+                      </svg>
+                    </button>
+                  </form>
+                </div>
+              </div>
             </div>
           </div>
         </section>

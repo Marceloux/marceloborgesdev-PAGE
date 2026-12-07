@@ -1952,3 +1952,342 @@ svg {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* Teste a Bibi — demonstração de chat estilo WhatsApp */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.teste-bibi {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 56px;
+  align-items: center;
+}
+
+.teste-bibi__intro h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.2vw, 57px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.teste-bibi__intro > p {
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.teste-bibi__points {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teste-bibi__points li {
+  position: relative;
+  padding-left: 22px;
+  margin-top: 10px;
+  color: #b5bdcc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.teste-bibi__points li::before {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2f7bff;
+  box-shadow: 0 0 11px rgba(47, 123, 255, 0.5);
+  content: "";
+}
+
+.teste-bibi__intro .button {
+  margin-top: 34px;
+}
+
+.teste-bibi__note {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: #8b94a7;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Mockup de celular */
+.phone-mockup__frame {
+  position: relative;
+  overflow: hidden;
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1px solid rgba(125, 180, 255, 0.25);
+  border-radius: 36px;
+  background: #0b141a;
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.45),
+    0 0 0 8px rgba(4, 7, 15, 0.6),
+    0 0 60px rgba(47, 123, 255, 0.12);
+}
+
+.phone-mockup__notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 2;
+  width: 110px;
+  height: 22px;
+  border-radius: 999px;
+  background: #04070f;
+  transform: translateX(-50%);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+}
+
+.chat__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  background: #111b21;
+}
+
+.chat__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2f7bff, #0b4fd6);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.chat__who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat__who strong {
+  color: #e9edef;
+  font-size: 16px;
+}
+
+.chat__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8696a0;
+  font-size: 12px;
+}
+
+.chat__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(37, 211, 102, 0); }
+}
+
+.chat__demo {
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 210, 90, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 210, 90, 0.1);
+  color: #ffd25a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chat__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 16px 14px;
+  background-color: #0b141a;
+  background-image: radial-gradient(rgba(125, 180, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(134, 150, 160, 0.4) transparent;
+}
+
+.chat-msg {
+  max-width: 82%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: chat-in 240ms ease;
+}
+
+@keyframes chat-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-msg--bibi {
+  align-self: flex-start;
+  border-top-left-radius: 3px;
+  background: #202c33;
+  color: #e9edef;
+}
+
+.chat-msg--user {
+  align-self: flex-end;
+  border-top-right-radius: 3px;
+  background: #005c4b;
+  color: #e9edef;
+}
+
+.chat-msg--typing {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 12px 14px;
+}
+
+.chat-msg--typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8696a0;
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+
+.chat-msg--typing i:nth-child(2) { animation-delay: 0.15s; }
+.chat-msg--typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.chat-msg a {
+  color: #53bdeb;
+  text-decoration: underline;
+}
+
+.chat__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px 4px;
+  background: #0b141a;
+}
+
+.chat__chips button {
+  padding: 8px 13px;
+  border: 1px solid rgba(47, 123, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(47, 123, 255, 0.12);
+  color: #bcd8ff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.chat__chips button:hover {
+  border-color: rgba(47, 123, 255, 0.8);
+  background: rgba(47, 123, 255, 0.22);
+}
+
+.chat__input {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 14px;
+  background: #0b141a;
+}
+
+.chat__input input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid rgba(134, 150, 160, 0.25);
+  border-radius: 999px;
+  background: #202c33;
+  color: #e9edef;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.chat__input input::placeholder {
+  color: #8696a0;
+}
+
+.chat__input input:focus {
+  border-color: rgba(47, 123, 255, 0.7);
+}
+
+.chat__input button[type="submit"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2f7bff, #0b4fd6);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.chat__input button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(47, 123, 255, 0.4);
+}
+
+.chat__input button[type="submit"] svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@media (max-width: 900px) {
+  .teste-bibi {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .chat {
+    height: 520px;
+  }
+}
