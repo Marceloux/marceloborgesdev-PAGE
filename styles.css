@@ -207,15 +207,27 @@ svg {
 
 .hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-height: 100vh;
+  min-height: 100svh;
   padding: 172px 0 86px;
   overflow: hidden;
+}
+
+/* Fallback estático quando o shader não roda (sem WebGL ou movimento reduzido) */
+.hero--static {
+  background:
+    radial-gradient(ellipse 90% 60% at 70% 18%, rgba(47, 123, 255, 0.3), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 18% 88%, rgba(56, 189, 248, 0.16), transparent 60%),
+    linear-gradient(160deg, #0a1230 0%, #04070f 55%, #071233 100%);
 }
 
 .hero::before {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   background-image:
     linear-gradient(rgba(125, 180, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(125, 180, 255, 0.03) 1px, transparent 1px);
@@ -225,13 +237,15 @@ svg {
   pointer-events: none;
 }
 
-/* Canvas 3D do hero */
-#hero-3d {
+/* Canvas do shader animado do hero */
+#hero-shader {
   position: absolute;
   inset: 0;
   z-index: 0;
+  display: block;
   width: 100%;
   height: 100%;
+  background: var(--background);
   pointer-events: none;
 }
 
@@ -420,30 +434,6 @@ svg {
   min-height: 520px;
 }
 
-.hero-3d-hint {
-  position: absolute;
-  z-index: 5;
-  bottom: -8px;
-  left: 50%;
-  margin: 0;
-  padding: 8px 14px;
-  border: 1px solid rgba(125, 180, 255, 0.25);
-  border-radius: 999px;
-  background: rgba(4, 7, 15, 0.72);
-  color: #8ec2ff;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  backdrop-filter: blur(10px);
-  transform: translateX(-50%);
-  animation: hint-float 3.2s ease-in-out infinite;
-}
-
-@keyframes hint-float {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-5px); }
-}
 
 .browser-card {
   position: absolute;
@@ -1615,10 +1605,6 @@ svg {
     display: none;
   }
 
-  .hero-3d-hint {
-    display: none;
-  }
-
   .hero__divider {
     padding-top: 15px;
   }
@@ -1740,7 +1726,7 @@ svg {
     transform: none;
   }
 
-  #hero-3d {
+  #hero-shader {
     display: none;
   }
 }
@@ -1923,7 +1909,7 @@ svg {
 .portrait-card__photo {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   height: 100%;
   object-fit: cover;
