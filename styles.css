@@ -207,15 +207,27 @@ svg {
 
 .hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-height: 100vh;
+  min-height: 100svh;
   padding: 172px 0 86px;
   overflow: hidden;
+}
+
+/* Fallback estático quando o shader não roda (sem WebGL ou movimento reduzido) */
+.hero--static {
+  background:
+    radial-gradient(ellipse 90% 60% at 70% 18%, rgba(47, 123, 255, 0.3), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 18% 88%, rgba(56, 189, 248, 0.16), transparent 60%),
+    linear-gradient(160deg, #0a1230 0%, #04070f 55%, #071233 100%);
 }
 
 .hero::before {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   background-image:
     linear-gradient(rgba(125, 180, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(125, 180, 255, 0.03) 1px, transparent 1px);
@@ -225,13 +237,15 @@ svg {
   pointer-events: none;
 }
 
-/* Canvas 3D do hero */
-#hero-3d {
+/* Canvas do shader animado do hero */
+#hero-shader {
   position: absolute;
   inset: 0;
   z-index: 0;
+  display: block;
   width: 100%;
   height: 100%;
+  background: var(--background);
   pointer-events: none;
 }
 
@@ -1712,7 +1726,7 @@ svg {
     transform: none;
   }
 
-  #hero-3d {
+  #hero-shader {
     display: none;
   }
 }
