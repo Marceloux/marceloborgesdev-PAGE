@@ -1057,7 +1057,7 @@ svg {
 .cta-panel {
   position: relative;
   overflow: hidden;
-  padding: 84px 60px;
+  padding: 56px 60px;
   border: 1px solid rgba(151, 112, 255, 0.22);
   border-radius: 32px;
   background:
@@ -1541,7 +1541,7 @@ svg {
   }
 
   .cta-panel {
-    padding: 61px 23px;
+    padding: 44px 23px;
     border-radius: 25px;
   }
 
@@ -1586,5 +1586,186 @@ svg {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+/* Preço nos cards de serviço */
+.service-card__price {
+  margin: 26px 0 0;
+  color: #c9c2e8;
+  font-size: 14px;
+}
+
+.service-card__price strong {
+  color: #fff;
+  font-size: 19px;
+}
+
+/* Bibi — profissional digital */
+.bibi-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 60px;
+  border: 1px solid rgba(37, 211, 102, 0.28);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(37, 211, 102, 0.14), transparent 22rem),
+    linear-gradient(145deg, #0c100d, #080908);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+}
+
+.bibi-panel .eyebrow {
+  color: #7be3a8;
+}
+
+.bibi-panel h2 {
+  max-width: 780px;
+  margin: 0;
+  font-size: clamp(36px, 4.2vw, 57px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.bibi-panel > p {
+  max-width: 640px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.bibi-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 28px;
+  max-width: 640px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bibi-features li {
+  position: relative;
+  padding-left: 20px;
+  color: #b5bdcc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.bibi-features li::before {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 0 11px rgba(37, 211, 102, 0.45);
+  content: "";
+}
+
+.bibi-panel .button {
+  margin-top: 34px;
+}
+
+.button--whatsapp {
+  background: linear-gradient(95deg, #1eb856, #25d366 55%, #2fe07a);
+  box-shadow:
+    0 14px 42px rgba(37, 211, 102, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #062b16;
+}
+
+.button--whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 52px rgba(37, 211, 102, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Portfólio */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.portfolio-card {
+  position: relative;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.015));
+}
+
+.portfolio-card h3 {
+  margin: 18px 0 12px;
+  font-size: 23px;
+  letter-spacing: -0.035em;
+}
+
+.portfolio-card p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.72;
+}
+
+.portfolio-card__tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 9px;
+  border: 1px solid rgba(159, 127, 255, 0.24);
+  border-radius: 99px;
+  background: rgba(131, 87, 255, 0.11);
+  color: #b8a3ff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.portfolio-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #b89fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.portfolio-card__link:hover {
+  color: #d3c5ff;
+}
+
+/* Foto no cartão Sobre */
+.portrait-card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bibi-panel {
+    padding: 48px 26px;
+    border-radius: 25px;
+  }
+
+  .bibi-features {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,13 +1,13 @@
 const WHATSAPP_NUMBER = "5511995004187";
-const WHATSAPP_MESSAGE =
+const DEFAULT_WHATSAPP_MESSAGE =
   "Olá, Marcelo! Vi seu site e gostaria de conversar sobre a criação de um projeto.";
 
-const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  WHATSAPP_MESSAGE,
-)}`;
-
 document.querySelectorAll("[data-whatsapp]").forEach((link) => {
-  link.href = whatsappUrl;
+  const message =
+    link.getAttribute("data-whatsapp-message") || DEFAULT_WHATSAPP_MESSAGE;
+  link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    message,
+  )}`;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 });
