@@ -1057,7 +1057,7 @@ svg {
 .cta-panel {
   position: relative;
   overflow: hidden;
-  padding: 84px 60px;
+  padding: 56px 60px;
   border: 1px solid rgba(151, 112, 255, 0.22);
   border-radius: 32px;
   background:
@@ -1541,7 +1541,7 @@ svg {
   }
 
   .cta-panel {
-    padding: 61px 23px;
+    padding: 44px 23px;
     border-radius: 25px;
   }
 
@@ -1588,3 +1588,4 @@ svg {
     transform: none;
   }
 }
+
