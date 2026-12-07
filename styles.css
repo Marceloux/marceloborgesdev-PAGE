@@ -1769,3 +1769,25 @@ svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* Preço da Bibi */
+.bibi-panel__price {
+  margin: 28px 0 0;
+  color: #c9c2e8;
+  font-size: 14px;
+}
+
+.bibi-panel__price .bibi-price {
+  display: block;
+  color: #fff;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.bibi-panel__pilot {
+  margin: 10px 0 0;
+  color: #7be3a8;
+  font-size: 13px;
+  font-weight: 600;
+}
