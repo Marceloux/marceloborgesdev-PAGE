@@ -139,3 +139,275 @@ if (finePointer.matches && !reducedMotion) {
     });
   });
 }
+
+// Teste a Bibi — chat de demonstração (respostas simuladas no front-end,
+// sem backend e sem IA de verdade). Nenhum preço, prazo ou cliente inventado.
+const BIBI_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Olá, Marcelo! Testei a Bibi no seu site e quero conversar com ela de verdade no WhatsApp.",
+)}`;
+
+function bibiResponder(rawText, state) {
+  const text = (rawText || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .trim();
+
+  const has = (...words) => words.some((w) => text.includes(w));
+
+  // Fluxo de agendamento: a Bibi ofereceu 2 horários e aguarda a escolha
+  if (state.awaitingTime) {
+    if (has("10", "primeiro", "manha", "de manha")) {
+      return {
+        state: { awaitingTime: false },
+        reply:
+          "Pronto! Simulei o agendamento para amanhã às 10h. ✓\n\nLembrando: isto é uma demonstração — nenhum horário foi marcado de verdade. Para agendar para valer, é só chamar no WhatsApp.",
+      };
+    }
+    if (has("15", "segundo", "tarde", "de tarde")) {
+      return {
+        state: { awaitingTime: false },
+        reply:
+          "Pronto! Simulei o agendamento para amanhã às 15h. ✓\n\nLembrando: isto é uma demonstração — nenhum horário foi marcado de verdade. Para agendar para valer, é só chamar no WhatsApp.",
+      };
+    }
+    if (has("cancelar", "nao", "desist")) {
+      return {
+        state: { awaitingTime: false },
+        reply:
+          "Sem problema! O agendamento foi cancelado. Se quiser, é só pedir de novo ou falar com o Marcelo no WhatsApp.",
+      };
+    }
+    return {
+      state,
+      reply:
+        "Pode escolher um dos dois horários: amanhã às 10h ou às 15h. É só escrever 10h ou 15h. 🙂",
+    };
+  }
+
+  if (has("humano", "atendente", "pessoa", "falar com alguem", "falar com o marcelo", "quero falar")) {
+    return {
+      state,
+      reply:
+        `Claro! Vou te passar para o Marcelo agora. É só tocar aqui: <a href="${BIBI_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">falar no WhatsApp</a> — ele responde pessoalmente.`,
+    };
+  }
+
+  if (has("agendar", "agendamento", "horario", "marcar", "consulta", "marcar horario")) {
+    return {
+      state: { awaitingTime: true },
+      reply:
+        "Ótimo! Tenho dois horários livres amanhã: às 10h ou às 15h.\n\nQual você prefere? É só escrever 10h ou 15h.",
+    };
+  }
+
+  if (has("preco", "custa", "custo", "valor", "quanto", "mensalidade", "plano")) {
+    if (has("site", "landing", "pagina")) {
+      return {
+        state,
+        reply:
+          "A landing page sai a partir de R$ 1.500. O site institucional é sob orçamento — depende do tamanho do projeto.\n\nQuer que eu chame o Marcelo para fazer o seu orçamento?",
+      };
+    }
+    return {
+      state,
+      reply:
+        "A Bibi custa R$ 147/mês + R$ 497 de implantação (uma única vez).\n\nE tem o piloto de Natal: R$ 97/mês para os 3 primeiros clientes. Quer garantir uma vaga?",
+    };
+  }
+
+  if (has("site", "landing", "pagina", "criar um site", "quero um site")) {
+    return {
+      state,
+      reply:
+        "A landing page sai a partir de R$ 1.500, e o site institucional é sob orçamento.\n\nO Marcelo cria páginas modernas e responsivas, focadas em transformar visita em contato no WhatsApp. Quer falar com ele?",
+    };
+  }
+
+  if (has("o que voce faz", "o que faz", "funcao", "serve", "capaz", "consegue fazer", "faz o que")) {
+    return {
+      state,
+      reply:
+        "Eu atendo no WhatsApp 24h: respondo dúvidas, agendo horários, qualifico clientes e vendo — e passo para o humano só quando precisa. Basicamente, trabalho enquanto você dorme. 😊",
+    };
+  }
+
+  if (has("oi", "ola", "hey", "bom dia", "boa tarde", "boa noite")) {
+    return {
+      state,
+      reply:
+        "Oi! Eu sou a Bibi. 👋\n\nPosso te falar o preço, agendar um horário ou chamar o Marcelo. O que você quer?",
+    };
+  }
+
+  if (has("obrigad", "valeu", "brigad")) {
+    return {
+      state,
+      reply:
+        "Por nada! 😊 Se precisar de mais alguma coisa, estou por aqui — ou fala com o Marcelo no WhatsApp.",
+    };
+  }
+
+  return {
+    state,
+    reply:
+      "Hmm, não entendi. Aqui na demonstração eu respondo sobre o preço da Bibi, o preço do site, agendamento e falar com um humano.\n\nPode escolher uma das opções abaixo ou escrever de novo. 🙂",
+  };
+}
+
+// Expõe o cérebro da demonstração para testes automatizados
+window.__bibiResponder = bibiResponder;
+
+(function initBibiChat() {
+  const chatBody = document.getElementById("bibi-chat");
+  const chatForm = document.getElementById("bibi-chat-form");
+  const chatInput = document.getElementById("bibi-chat-text");
+  if (!chatBody || !chatForm || !chatInput) return;
+
+  let chatState = { awaitingTime: false };
+  let typingTimer = null;
+
+  const scrollChat = () => {
+    chatBody.scrollTop = chatBody.scrollHeight;
+  };
+
+  const addMessage = (text, who) => {
+    const bubble = document.createElement("div");
+    bubble.className = `chat-msg chat-msg--${who}`;
+    if (who === "bibi") {
+      bubble.innerHTML = text;
+    } else {
+      bubble.textContent = text;
+    }
+    chatBody.appendChild(bubble);
+    scrollChat();
+    return bubble;
+  };
+
+  const bibiSay = (text) => {
+    const typing = document.createElement("div");
+    typing.className = "chat-msg chat-msg--bibi chat-msg--typing";
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    chatBody.appendChild(typing);
+    scrollChat();
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => {
+      typing.remove();
+      addMessage(text, "bibi");
+    }, 800 + Math.random() * 400);
+  };
+
+  const sendUserMessage = (text) => {
+    const clean = (text || "").trim();
+    if (!clean) return;
+    addMessage(clean, "user");
+    const result = bibiResponder(clean, chatState);
+    chatState = result.state;
+    bibiSay(result.reply);
+  };
+
+  chatForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendUserMessage(chatInput.value);
+    chatInput.value = "";
+    chatInput.focus();
+  });
+
+  document.querySelectorAll("[data-chip]").forEach((chip) => {
+    chip.addEventListener("click", () => sendUserMessage(chip.textContent));
+  });
+
+  // Mensagem inicial da Bibi
+  setTimeout(() => {
+    addMessage(
+      "Oi! Eu sou a Bibi. 👋\n\nPosso te falar o preço, agendar um horário ou chamar o Marcelo. O que você quer?",
+      "bibi",
+    );
+  }, 500);
+})();
+
+// Rolagem suave com inércia leve (estilo shader.se, adaptada): intercepta
+// apenas o wheel no desktop, com mouse. Teclado, touch, barra de rolagem e
+// links-âncora continuam funcionando — as âncoras animam pelo mesmo sistema.
+const smoothScrollEnabled =
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !reducedMotion;
+
+if (smoothScrollEnabled) {
+  document.documentElement.classList.add("js-smooth");
+
+  const maxScrollY = () =>
+    Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  let targetY = window.scrollY;
+  let currentY = window.scrollY;
+  let scrollRafId = 0;
+  let anchorJumpUntil = 0;
+
+  const scrollStep = () => {
+    scrollRafId = 0;
+    const diff = targetY - currentY;
+    if (Math.abs(diff) < 0.4) {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      return;
+    }
+    currentY += diff * 0.14;
+    window.scrollTo(0, currentY);
+    scrollRafId = requestAnimationFrame(scrollStep);
+  };
+
+  const kickScroll = () => {
+    if (!scrollRafId) scrollRafId = requestAnimationFrame(scrollStep);
+  };
+
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      // Durante um salto de âncora, deixa o navegador terminar o movimento
+      if (performance.now() < anchorJumpUntil) return;
+      const scale =
+        event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      targetY = Math.min(
+        maxScrollY(),
+        Math.max(0, targetY + event.deltaY * scale),
+      );
+      event.preventDefault();
+      kickScroll();
+    },
+    { passive: false },
+  );
+
+  // Rolagem vinda de outra fonte (teclado, barra, touch): sincroniza o estado
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollRafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    },
+    { passive: true },
+  );
+
+  window.addEventListener("resize", () => {
+    targetY = Math.min(maxScrollY(), targetY);
+  });
+
+  // Links-âncora: anima até a seção com o mesmo sistema de inércia
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    link.addEventListener("click", (event) => {
+      const el = document.querySelector(hash);
+      if (!el) return;
+      event.preventDefault();
+      anchorJumpUntil = performance.now() + 1200;
+      targetY = Math.min(
+        maxScrollY(),
+        Math.max(0, el.getBoundingClientRect().top + window.scrollY - 84),
+      );
+      kickScroll();
+      history.replaceState(null, "", hash);
+    });
+  });
+}

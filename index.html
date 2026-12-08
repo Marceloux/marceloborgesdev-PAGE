@@ -25,6 +25,8 @@
     <meta name="twitter:image" content="https://www.marceloborgesdev.com.br/og-image.jpg" />
 
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-512.png" sizes="512x512" type="image/png" />
+    <link rel="apple-touch-icon" href="./favicon-512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,6 +37,7 @@
   </head>
 
   <body>
+    <canvas id="page-shader" aria-hidden="true"></canvas>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="site-shell">
       <header class="header" id="inicio">
@@ -61,6 +64,7 @@
             <a href="#servicos">Serviços</a>
             <a href="#projetos">Projetos</a>
             <a href="#bibi">Bibi</a>
+            <a href="#teste-bibi">Teste a Bibi</a>
             <a href="#processo">Processo</a>
             <a href="#sobre">Sobre</a>
             <a class="nav__cta" data-whatsapp href="#">Falar no WhatsApp</a>
@@ -70,7 +74,6 @@
 
       <main>
         <section class="hero">
-          <canvas id="hero-shader" aria-hidden="true"></canvas>
           <div class="hero__glow hero__glow--one"></div>
           <div class="hero__glow hero__glow--two"></div>
 
@@ -177,6 +180,8 @@
           <div class="container hero__divider">
             <span></span>
           </div>
+
+          <p class="scroll-hint" aria-hidden="true"><span>Role</span> para explorar</p>
         </section>
 
         <section class="section section--services" id="servicos">
@@ -280,6 +285,80 @@
               >
                 Quero conhecer a Bibi
               </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--teste-bibi" id="teste-bibi">
+          <div class="container teste-bibi">
+            <div class="teste-bibi__intro reveal">
+              <span class="eyebrow">TESTE A BIBI</span>
+              <h2>Teste a Bibi agora, sem sair daqui.</h2>
+              <p>
+                Esta é uma demonstração da Bibi, a profissional digital da MFB
+                Tech. Pergunte o preço, peça para agendar um horário ou tire uma
+                dúvida — as respostas aqui são simuladas, só para você ver como
+                ela conversa.
+              </p>
+              <ul class="teste-bibi__points">
+                <li>Responde na hora, 24h por dia</li>
+                <li>Agenda horários e qualifica o cliente</li>
+                <li>Passa para o humano quando precisa</li>
+              </ul>
+              <a
+                class="button button--whatsapp"
+                data-whatsapp
+                data-whatsapp-message="Olá, Marcelo! Testei a Bibi no seu site e quero conversar com ela de verdade no WhatsApp."
+                href="#"
+              >
+                Falar com a Bibi de verdade
+              </a>
+              <p class="teste-bibi__note">
+                Demonstração — respostas simuladas. Nada aqui agenda de verdade:
+                para agendar ou fechar, fale no WhatsApp.
+              </p>
+            </div>
+
+            <div class="phone-mockup reveal" aria-label="Demonstração de conversa com a Bibi">
+              <div class="phone-mockup__frame">
+                <div class="phone-mockup__notch" aria-hidden="true"></div>
+                <div class="chat">
+                  <div class="chat__header">
+                    <span class="chat__avatar" aria-hidden="true">B</span>
+                    <span class="chat__who">
+                      <strong>Bibi</strong>
+                      <span class="chat__status">
+                        <span class="chat__status-dot"></span> online
+                      </span>
+                    </span>
+                    <span class="chat__demo">Demonstração</span>
+                  </div>
+
+                  <div class="chat__body" id="bibi-chat" aria-live="polite"></div>
+
+                  <div class="chat__chips">
+                    <button type="button" data-chip>Quanto custa a Bibi?</button>
+                    <button type="button" data-chip>Quero um site</button>
+                    <button type="button" data-chip>Agendar horário</button>
+                  </div>
+
+                  <form class="chat__input" id="bibi-chat-form">
+                    <label class="sr-only" for="bibi-chat-text">Digite sua mensagem</label>
+                    <input
+                      id="bibi-chat-text"
+                      type="text"
+                      placeholder="Digite sua mensagem..."
+                      autocomplete="off"
+                      maxlength="200"
+                    />
+                    <button type="submit" aria-label="Enviar mensagem">
+                      <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M2.5 21.5 22 12 2.5 2.5 2.5 9.5 15.5 12 2.5 14.5Z"/>
+                      </svg>
+                    </button>
+                  </form>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -562,13 +641,15 @@
 
     <script src="./script.js"></script>
     <script>
-      // Shader animado do hero — WebGL puro (sem bibliotecas): ruído fluido
-      // (fbm) em tons de azul que reage ao mouse. Se o WebGL falhar ou houver
-      // preferência por movimento reduzido, o hero fica com o gradiente
-      // estático azul (.hero--static) e nada quebra.
+      // Shader animado da página — WebGL puro (sem bibliotecas): ruído fluido
+      // (fbm) em tela cheia, fixo atrás de todo o conteúdo, que MORFA de
+      // paleta conforme a rolagem (uma paleta por seção, interpolada).
+      // Se o WebGL falhar ou houver preferência por movimento reduzido, o
+      // hero fica com o gradiente estático azul (.hero--static) e nada quebra.
       (function () {
         var hero = document.querySelector(".hero");
-        var canvas = document.getElementById("hero-shader");
+        var canvas = document.getElementById("page-shader");
+        var scrollHint = document.querySelector(".scroll-hint");
         if (!hero || !canvas) return;
 
         var prefersReducedMotion = window.matchMedia(
@@ -603,6 +684,12 @@
           "uniform vec2 u_res;",
           "uniform float u_time;",
           "uniform vec2 u_mouse;",
+          "uniform vec3 u_deep;",
+          "uniform vec3 u_blue;",
+          "uniform vec3 u_bright;",
+          "uniform vec3 u_cyan;",
+          "uniform float u_flow;",
+          "uniform float u_scroll;",
           "",
           "float hash(vec2 p) {",
           "  p = fract(p * vec2(123.34, 456.21));",
@@ -637,6 +724,8 @@
           "  vec2 uv = gl_FragCoord.xy / u_res.xy;",
           "  vec2 p = uv;",
           "  p.x *= u_res.x / u_res.y;",
+          "  float t = u_time * u_flow;",
+          "  p.y += u_scroll * 0.15;",
           "",
           "  // Cursor no mesmo espaço do domínio",
           "  vec2 m = u_mouse / u_res;",
@@ -647,26 +736,22 @@
           "",
           "  // Domínio deformado pelo fluxo + atração suave em direção ao cursor",
           "  vec2 q = vec2(",
-          "    fbm(p * 1.3 + vec2(0.0, u_time * 0.05)),",
-          "    fbm(p * 1.3 + vec2(5.2, -u_time * 0.04))",
+          "    fbm(p * 1.3 + vec2(0.0, t * 0.05)),",
+          "    fbm(p * 1.3 + vec2(5.2, -t * 0.04))",
           "  );",
           "  vec2 r = vec2(",
-          "    fbm(p * 1.3 + 2.6 * q + vec2(1.7, 9.2) + 0.14 * u_time + dir * influence * 0.55),",
-          "    fbm(p * 1.3 + 2.6 * q + vec2(8.3, 2.8) - 0.11 * u_time - dir * influence * 0.45)",
+          "    fbm(p * 1.3 + 2.6 * q + vec2(1.7, 9.2) + 0.14 * t + dir * influence * 0.55),",
+          "    fbm(p * 1.3 + 2.6 * q + vec2(8.3, 2.8) - 0.11 * t - dir * influence * 0.45)",
           "  );",
           "  float f = fbm(p * 1.3 + 2.4 * r);",
           "",
-          "  // Paleta da identidade: azul-noite -> azul -> ciano",
-          "  vec3 deep = vec3(0.016, 0.027, 0.059);",
-          "  vec3 blue = vec3(0.043, 0.310, 0.839);",
-          "  vec3 bright = vec3(0.184, 0.482, 1.000);",
-          "  vec3 cyan = vec3(0.220, 0.741, 0.973);",
-          "  vec3 col = mix(deep, blue, clamp(f * f * 2.4, 0.0, 1.0));",
-          "  col = mix(col, bright, clamp(f * f * 1.5 - 0.18, 0.0, 1.0) * 0.75);",
-          "  col = mix(col, cyan, clamp(pow(f, 3.0) * 1.8, 0.0, 1.0) * 0.55);",
+          "  // Paleta da seção atual (uniforms interpolados pelo scroll)",
+          "  vec3 col = mix(u_deep, u_blue, clamp(f * f * 2.4, 0.0, 1.0));",
+          "  col = mix(col, u_bright, clamp(f * f * 1.5 - 0.18, 0.0, 1.0) * 0.75);",
+          "  col = mix(col, u_cyan, clamp(pow(f, 3.0) * 1.8, 0.0, 1.0) * 0.55);",
           "",
-          "  // Brilho que segue o cursor",
-          "  col += vec3(0.10, 0.30, 0.65) * influence * 0.5;",
+          "  // Brilho que segue o cursor, na cor da paleta atual",
+          "  col += u_bright * influence * 0.35;",
           "",
           "  // Vinheta suave para o conteúdo respirar nas bordas",
           "  float vig = 1.0 - smoothstep(0.3, 1.3, distance(uv, vec2(0.5)));",
@@ -717,6 +802,84 @@
         var locRes = gl.getUniformLocation(program, "u_res");
         var locTime = gl.getUniformLocation(program, "u_time");
         var locMouse = gl.getUniformLocation(program, "u_mouse");
+        var locDeep = gl.getUniformLocation(program, "u_deep");
+        var locBlue = gl.getUniformLocation(program, "u_blue");
+        var locBright = gl.getUniformLocation(program, "u_bright");
+        var locCyan = gl.getUniformLocation(program, "u_cyan");
+        var locFlow = gl.getUniformLocation(program, "u_flow");
+        var locScroll = gl.getUniformLocation(program, "u_scroll");
+
+        // Paletas por seção (ordem do DOM): o shader morfa de uma para a
+        // outra conforme o centro da tela atravessa as seções.
+        var PALETTES = [
+          { sel: ".hero", deep: [0.016, 0.027, 0.059], blue: [0.043, 0.310, 0.839], bright: [0.184, 0.482, 1.0], cyan: [0.220, 0.741, 0.973], flow: 1.0 },
+          { sel: ".section--services", deep: [0.008, 0.014, 0.045], blue: [0.020, 0.180, 0.620], bright: [0.100, 0.330, 0.900], cyan: [0.160, 0.520, 0.900], flow: 0.9 },
+          { sel: ".section--bibi", deep: [0.010, 0.032, 0.022], blue: [0.030, 0.320, 0.300], bright: [0.150, 0.650, 0.550], cyan: [0.300, 0.850, 0.650], flow: 1.05 },
+          { sel: ".section--teste-bibi", deep: [0.008, 0.028, 0.020], blue: [0.025, 0.300, 0.260], bright: [0.120, 0.600, 0.480], cyan: [0.280, 0.800, 0.580], flow: 1.05 },
+          { sel: ".section--benefits", deep: [0.012, 0.020, 0.050], blue: [0.030, 0.220, 0.700], bright: [0.140, 0.400, 0.950], cyan: [0.200, 0.650, 0.950], flow: 0.95 },
+          { sel: ".section--process", deep: [0.010, 0.018, 0.048], blue: [0.025, 0.200, 0.660], bright: [0.120, 0.360, 0.920], cyan: [0.180, 0.600, 0.920], flow: 0.95 },
+          { sel: ".section--portfolio", deep: [0.016, 0.040, 0.090], blue: [0.080, 0.360, 0.900], bright: [0.300, 0.580, 1.0], cyan: [0.420, 0.820, 1.0], flow: 1.1 },
+          { sel: ".section--about", deep: [0.018, 0.018, 0.035], blue: [0.060, 0.100, 0.320], bright: [0.220, 0.320, 0.700], cyan: [0.330, 0.520, 0.820], flow: 0.8 },
+          { sel: ".section--cta", deep: [0.008, 0.016, 0.055], blue: [0.025, 0.220, 0.750], bright: [0.130, 0.420, 0.980], cyan: [0.200, 0.680, 0.960], flow: 1.0 },
+        ];
+
+        var stops = [];
+        function computeStops() {
+          stops = PALETTES.map(function (entry) {
+            var el = document.querySelector(entry.sel);
+            return {
+              top: el ? el.getBoundingClientRect().top + window.scrollY : 0,
+              pal: entry,
+            };
+          }).sort(function (a, b) {
+            return a.top - b.top;
+          });
+        }
+
+        function mix3(a, b, t) {
+          return [
+            a[0] + (b[0] - a[0]) * t,
+            a[1] + (b[1] - a[1]) * t,
+            a[2] + (b[2] - a[2]) * t,
+          ];
+        }
+
+        function copyPal(pal) {
+          return {
+            deep: pal.deep.slice(),
+            blue: pal.blue.slice(),
+            bright: pal.bright.slice(),
+            cyan: pal.cyan.slice(),
+            flow: pal.flow,
+          };
+        }
+
+        function targetPalette() {
+          if (!stops.length) return copyPal(PALETTES[0]);
+          var center = window.scrollY + window.innerHeight * 0.5;
+          var idx = 0;
+          for (var i = 0; i < stops.length; i++) {
+            if (center >= stops[i].top) idx = i;
+            else break;
+          }
+          var cur = stops[idx].pal;
+          var nxt = stops[idx + 1];
+          if (!nxt) return copyPal(cur);
+          var span = Math.max(1, nxt.top - stops[idx].top);
+          var p = (center - stops[idx].top) / span;
+          var t = Math.min(1, Math.max(0, (p - 0.45) / 0.45));
+          t = t * t * (3 - 2 * t);
+          return {
+            deep: mix3(cur.deep, nxt.pal.deep, t),
+            blue: mix3(cur.blue, nxt.pal.blue, t),
+            bright: mix3(cur.bright, nxt.pal.bright, t),
+            cyan: mix3(cur.cyan, nxt.pal.cyan, t),
+            flow: cur.flow + (nxt.pal.flow - cur.flow) * t,
+          };
+        }
+
+        // Paleta atual (interpolada a cada frame em direção ao alvo)
+        var curPal = copyPal(PALETTES[0]);
 
         // Mouse com easing + deriva lenta quando parado (o fluxo nunca congela)
         var mouseTarget = { x: 0.5, y: 0.62 };
@@ -735,32 +898,30 @@
         );
 
         function resize() {
-          var rect = hero.getBoundingClientRect();
-          var width = Math.max(1, Math.round(rect.width));
-          var height = Math.max(1, Math.round(rect.height));
           var isSmall = window.innerWidth < 700;
           // DPR limitado; no celular a resolução do shader é menor ainda
           var dpr =
             Math.min(window.devicePixelRatio || 1, isSmall ? 1.25 : 1.75) *
             (isSmall ? 0.65 : 1);
-          var w = Math.round(width * dpr);
-          var h = Math.round(height * dpr);
+          var w = Math.max(1, Math.round(window.innerWidth * dpr));
+          var h = Math.max(1, Math.round(window.innerHeight * dpr));
           if (canvas.width !== w || canvas.height !== h) {
             canvas.width = w;
             canvas.height = h;
           }
           gl.viewport(0, 0, w, h);
+          computeStops();
         }
         resize();
         window.addEventListener("resize", resize);
+        window.addEventListener("load", computeStops);
 
         var running = true;
-        var heroVisible = true;
         var rafId = 0;
 
         function tick() {
           rafId = 0;
-          if (!running || !heroVisible) return;
+          if (!running) return;
           var now = performance.now();
           var t = (now - startTime) / 1000;
 
@@ -772,6 +933,24 @@
           mouseSmooth.x += (mouseTarget.x - mouseSmooth.x) * 0.035;
           mouseSmooth.y += (mouseTarget.y - mouseSmooth.y) * 0.035;
 
+          // Morfa a paleta em direção à seção atual (suave, com inércia)
+          var target = targetPalette();
+          var k = 0.045;
+          curPal.deep = mix3(curPal.deep, target.deep, k);
+          curPal.blue = mix3(curPal.blue, target.blue, k);
+          curPal.bright = mix3(curPal.bright, target.bright, k);
+          curPal.cyan = mix3(curPal.cyan, target.cyan, k);
+          curPal.flow += (target.flow - curPal.flow) * k;
+
+          var maxScroll = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight,
+          );
+          var scrollP = Math.min(
+            1,
+            Math.max(0, window.scrollY / maxScroll),
+          );
+
           gl.uniform2f(locRes, canvas.width, canvas.height);
           gl.uniform1f(locTime, t);
           // gl_FragCoord tem origem no canto inferior esquerdo
@@ -780,26 +959,29 @@
             mouseSmooth.x * canvas.width,
             (1 - mouseSmooth.y) * canvas.height,
           );
+          gl.uniform3f(locDeep, curPal.deep[0], curPal.deep[1], curPal.deep[2]);
+          gl.uniform3f(locBlue, curPal.blue[0], curPal.blue[1], curPal.blue[2]);
+          gl.uniform3f(locBright, curPal.bright[0], curPal.bright[1], curPal.bright[2]);
+          gl.uniform3f(locCyan, curPal.cyan[0], curPal.cyan[1], curPal.cyan[2]);
+          gl.uniform1f(locFlow, curPal.flow);
+          gl.uniform1f(locScroll, scrollP);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+          if (scrollHint) {
+            scrollHint.classList.toggle("is-hidden", window.scrollY > 120);
+          }
 
           rafId = requestAnimationFrame(tick);
         }
 
         function play() {
-          if (!rafId && running && heroVisible) rafId = requestAnimationFrame(tick);
+          if (!rafId && running) rafId = requestAnimationFrame(tick);
         }
 
         document.addEventListener("visibilitychange", function () {
           running = !document.hidden;
           if (running) play();
         });
-
-        if ("IntersectionObserver" in window) {
-          new IntersectionObserver(function (entries) {
-            heroVisible = entries[0].isIntersecting;
-            if (heroVisible) play();
-          }, { threshold: 0 }).observe(hero);
-        }
 
         play();
       })();
