@@ -124,7 +124,12 @@ if (finePointer.matches && !reducedMotion) {
 
     element.addEventListener("mousemove", (event) => {
       // Durante o zoom do mockup, o tilt não pode brigar com o transform
-      if (heroEl && heroEl.classList.contains("is-zooming")) return;
+      if (
+        heroEl &&
+        (heroEl.classList.contains("is-zooming") ||
+          heroEl.classList.contains("is-zooming-mobile"))
+      )
+        return;
       if (desktopOnly && window.innerWidth <= 900) return;
       const rect = element.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -137,7 +142,12 @@ if (finePointer.matches && !reducedMotion) {
     });
 
     element.addEventListener("mouseleave", () => {
-      if (heroEl && heroEl.classList.contains("is-zooming")) return;
+      if (
+        heroEl &&
+        (heroEl.classList.contains("is-zooming") ||
+          heroEl.classList.contains("is-zooming-mobile"))
+      )
+        return;
       if (rafId) cancelAnimationFrame(rafId);
       element.style.transform = "";
     });
@@ -537,4 +547,136 @@ if (heroZoomEnabled && heroEl) {
     requestAnimationFrame(zoomTick);
   }
   requestAnimationFrame(zoomTick);
+}
+
+// Zoom no mockup do hero no celular (touch / telas <= 900px): o mesmo efeito
+// do desktop, mas sem pin e sem travar a rolagem nativa de toque. O zoom é
+// guiado só pela posição do scroll (transform/opacity), com escala final
+// menor (~1,8–2,2×) — o mockup cresce enquanto o hero rola para fora da
+// tela e dissolve para os serviços. Reversível: rolar para cima desfaz.
+// Não ativa quando o zoom de desktop está ativo, nem com movimento reduzido.
+if (heroEl && heroEl.querySelector(".browser-card")) {
+  const mobileCard = heroEl.querySelector(".browser-card");
+  const mobileFadeEls = Array.from(
+    heroEl.querySelectorAll(
+      ".hero__content, .hero__divider, .scroll-hint, .visual-orbit, .floating-card, .hero__glow",
+    ),
+  );
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+
+  const clamp01m = (v) => Math.min(1, Math.max(0, v));
+  const smooth01m = (a, b, x) => {
+    const t = clamp01m((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  };
+
+  let mobileMeasured = false;
+  let mobileBaseCX = 0;
+  let mobileBaseCY = 0;
+  let mobileScaleMax = 1.8;
+  let lastMobileState = "";
+
+  function clearMobileZoom() {
+    heroEl.classList.remove("is-zooming-mobile");
+    mobileCard.style.transform = "";
+    mobileCard.style.opacity = "";
+    mobileFadeEls.forEach((el) => {
+      el.style.opacity = "";
+    });
+    heroEl.style.removeProperty("--zoom-fade");
+    mobileMeasured = false;
+    lastMobileState = "";
+  }
+
+  // Mede a posição natural do card (sem transform inline aplicado).
+  // Só é válido medir quando o transform está limpo.
+  function measureMobileZoom() {
+    const r = mobileCard.getBoundingClientRect();
+    mobileBaseCX = r.left + r.width / 2;
+    mobileBaseCY = r.top + r.height / 2 + window.scrollY;
+    mobileScaleMax = Math.min(
+      2.2,
+      Math.max(1.8, (window.innerWidth / r.width) * 1.05),
+    );
+    mobileMeasured = true;
+  }
+
+  function updateMobileZoomGate() {
+    const desktopActive =
+      document.documentElement.classList.contains("js-zoom");
+    const shouldBeActive =
+      !reducedMotion &&
+      !desktopActive &&
+      (coarsePointer || window.innerWidth <= 900);
+    document.documentElement.classList.toggle(
+      "js-zoom-mobile",
+      shouldBeActive,
+    );
+    if (!shouldBeActive) clearMobileZoom();
+  }
+
+  updateMobileZoomGate();
+  // Re-mede depois do carregamento das fontes e ao mudar a janela
+  setTimeout(() => {
+    mobileMeasured = false;
+  }, 1000);
+  window.addEventListener("load", () => {
+    mobileMeasured = false;
+  });
+  window.addEventListener("resize", () => {
+    clearMobileZoom();
+    updateMobileZoomGate();
+  });
+
+  function mobileZoomTick() {
+    if (document.documentElement.classList.contains("js-zoom-mobile")) {
+      const vh = window.innerHeight;
+      const rect = heroEl.getBoundingClientRect();
+      if (rect.bottom < -40 || rect.top > vh + 40) {
+        if (lastMobileState !== "") clearMobileZoom();
+      } else {
+        // Mede só com o transform limpo, senão a base fica contaminada
+        if (!mobileMeasured && mobileCard.style.transform === "") {
+          measureMobileZoom();
+        }
+        if (mobileMeasured) {
+          const p = clamp01m(-rect.top / (vh * 0.8));
+          const z = smooth01m(0, 0.7, p);
+          const fade = clamp01m(p / 0.3);
+          const out = smooth01m(0.85, 1, p);
+          const state = [
+            p.toFixed(4),
+            z.toFixed(4),
+            fade.toFixed(4),
+            out.toFixed(4),
+          ].join("|");
+          if (state !== lastMobileState) {
+            lastMobileState = state;
+            const zooming = p > 0.005;
+            heroEl.classList.toggle("is-zooming-mobile", zooming);
+            heroEl.style.setProperty("--zoom-fade", fade.toFixed(3));
+            if (z > 0) {
+              const tx = window.innerWidth / 2 - mobileBaseCX;
+              const ty = vh / 2 - (mobileBaseCY - window.scrollY);
+              mobileCard.style.transform =
+                `translate(${(tx * z).toFixed(1)}px, ${(ty * z).toFixed(1)}px) ` +
+                `translateX(50%) ` +
+                `scale(${(1 + (mobileScaleMax - 1) * z).toFixed(3)})`;
+              mobileCard.style.opacity = (1 - out).toFixed(3);
+            } else {
+              mobileCard.style.transform = "";
+              mobileCard.style.opacity = "";
+            }
+            const fadeOpacity =
+              fade >= 1 ? "0" : fade <= 0 ? "" : (1 - fade).toFixed(3);
+            mobileFadeEls.forEach((el) => {
+              el.style.opacity = fadeOpacity;
+            });
+          }
+        }
+      }
+    }
+    requestAnimationFrame(mobileZoomTick);
+  }
+  requestAnimationFrame(mobileZoomTick);
 }
