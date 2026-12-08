@@ -15,6 +15,7 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
 const header = document.querySelector(".header");
+const heroEl = document.querySelector(".hero");
 const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector(".nav");
 
@@ -122,6 +123,8 @@ if (finePointer.matches && !reducedMotion) {
     let rafId = null;
 
     element.addEventListener("mousemove", (event) => {
+      // Durante o zoom do mockup, o tilt não pode brigar com o transform
+      if (heroEl && heroEl.classList.contains("is-zooming")) return;
       if (desktopOnly && window.innerWidth <= 900) return;
       const rect = element.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -134,6 +137,7 @@ if (finePointer.matches && !reducedMotion) {
     });
 
     element.addEventListener("mouseleave", () => {
+      if (heroEl && heroEl.classList.contains("is-zooming")) return;
       if (rafId) cancelAnimationFrame(rafId);
       element.style.transform = "";
     });
@@ -410,4 +414,127 @@ if (smoothScrollEnabled) {
       history.replaceState(null, "", hash);
     });
   });
+}
+
+// Zoom no mockup do hero ao rolar (estilo shader.se): o hero fica preso na
+// tela enquanto a rolagem amplia o card do navegador até preencher a
+// viewport — como entrar dentro da página — e depois dissolve para os
+// serviços. Só no desktop com mouse e sem preferência por movimento reduzido.
+// Reversível: rolar para cima desfaz o zoom.
+const heroZoomEnabled =
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  window.innerWidth > 900 &&
+  !reducedMotion;
+
+if (heroZoomEnabled && heroEl) {
+  document.documentElement.classList.add("js-zoom");
+
+  const heroPin = heroEl.parentElement;
+  const browserCard = heroEl.querySelector(".browser-card");
+  const heroVisual = heroEl.querySelector(".hero__visual");
+  const zoomFadeEls = Array.from(
+    heroEl.querySelectorAll(
+      ".hero__content, .hero__divider, .scroll-hint, .visual-orbit, .floating-card, .hero__glow",
+    ),
+  );
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const smooth01 = (a, b, x) => {
+    const t = clamp01((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  };
+
+  let pinRange = 1;
+  let scaleMax = 1;
+  let zoomTx = 0;
+  let zoomTy = 0;
+  let measured = false;
+  let lastState = "";
+
+  function measureZoom() {
+    // Mede com o hero no topo (estático em scroll 0 ou fixo durante o pin)
+    if (window.scrollY > pinRange) return;
+    pinRange = Math.max(1, heroPin.offsetHeight - window.innerHeight);
+    const vr = heroVisual.getBoundingClientRect();
+    const cw = browserCard.offsetWidth;
+    const ch = browserCard.offsetHeight;
+    const cx = vr.left + browserCard.offsetLeft + cw / 2;
+    const cy = vr.top + browserCard.offsetTop + ch / 2;
+    scaleMax =
+      Math.max(window.innerWidth / cw, window.innerHeight / ch) * 1.06;
+    zoomTx = window.innerWidth / 2 - cx;
+    zoomTy = window.innerHeight / 2 - cy;
+    measured = true;
+  }
+
+  function clearZoomStyles() {
+    heroEl.classList.remove("is-pinned", "is-zooming");
+    browserCard.style.transform = "";
+    browserCard.style.opacity = "";
+    zoomFadeEls.forEach((el) => {
+      el.style.opacity = "";
+    });
+    heroEl.style.removeProperty("--zoom-fade");
+    lastState = "";
+  }
+
+  measureZoom();
+  // Re-mede depois da entrada (reveal) e do carregamento das fontes
+  setTimeout(measureZoom, 1000);
+  window.addEventListener("load", measureZoom);
+  window.addEventListener("resize", () => {
+    if (window.innerWidth <= 900) {
+      // Janela estreitou: desliga o zoom e devolve o hero ao normal
+      document.documentElement.classList.remove("js-zoom");
+      clearZoomStyles();
+      measured = false;
+      return;
+    }
+    document.documentElement.classList.add("js-zoom");
+    measured = false;
+    measureZoom();
+  });
+
+  function zoomTick() {
+    if (document.documentElement.classList.contains("js-zoom")) {
+      if (!measured) measureZoom();
+      const p = clamp01(window.scrollY / pinRange);
+      const z = smooth01(0, 0.7, p);
+      const fade = clamp01(p / 0.3);
+      const out = smooth01(0.85, 1, p);
+      const pinned = window.scrollY <= pinRange;
+
+      const state = [
+        p.toFixed(4),
+        z.toFixed(4),
+        fade.toFixed(4),
+        out.toFixed(4),
+        pinned,
+      ].join("|");
+      if (state !== lastState) {
+        lastState = state;
+        heroEl.classList.toggle("is-pinned", pinned);
+        heroEl.classList.toggle("is-zooming", pinned && p > 0.005);
+        heroEl.style.setProperty("--zoom-fade", fade.toFixed(3));
+        if (z > 0) {
+          browserCard.style.transform =
+            `translate(${(zoomTx * z).toFixed(1)}px, ${(zoomTy * z).toFixed(1)}px) ` +
+            `perspective(1200px) rotateY(${(-7 * (1 - z)).toFixed(2)}deg) ` +
+            `rotateX(${(2 * (1 - z)).toFixed(2)}deg) ` +
+            `scale(${(1 + (scaleMax - 1) * z).toFixed(3)})`;
+          browserCard.style.opacity = (1 - out).toFixed(3);
+        } else {
+          browserCard.style.transform = "";
+          browserCard.style.opacity = "";
+        }
+        const fadeOpacity =
+          fade >= 1 ? "0" : fade <= 0 ? "" : (1 - fade).toFixed(3);
+        zoomFadeEls.forEach((el) => {
+          el.style.opacity = fadeOpacity;
+        });
+      }
+    }
+    requestAnimationFrame(zoomTick);
+  }
+  requestAnimationFrame(zoomTick);
 }
