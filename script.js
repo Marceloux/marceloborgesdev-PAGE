@@ -325,3 +325,89 @@ window.__bibiResponder = bibiResponder;
     );
   }, 500);
 })();
+
+// Rolagem suave com inércia leve (estilo shader.se, adaptada): intercepta
+// apenas o wheel no desktop, com mouse. Teclado, touch, barra de rolagem e
+// links-âncora continuam funcionando — as âncoras animam pelo mesmo sistema.
+const smoothScrollEnabled =
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !reducedMotion;
+
+if (smoothScrollEnabled) {
+  document.documentElement.classList.add("js-smooth");
+
+  const maxScrollY = () =>
+    Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  let targetY = window.scrollY;
+  let currentY = window.scrollY;
+  let scrollRafId = 0;
+  let anchorJumpUntil = 0;
+
+  const scrollStep = () => {
+    scrollRafId = 0;
+    const diff = targetY - currentY;
+    if (Math.abs(diff) < 0.4) {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      return;
+    }
+    currentY += diff * 0.14;
+    window.scrollTo(0, currentY);
+    scrollRafId = requestAnimationFrame(scrollStep);
+  };
+
+  const kickScroll = () => {
+    if (!scrollRafId) scrollRafId = requestAnimationFrame(scrollStep);
+  };
+
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      // Durante um salto de âncora, deixa o navegador terminar o movimento
+      if (performance.now() < anchorJumpUntil) return;
+      const scale =
+        event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      targetY = Math.min(
+        maxScrollY(),
+        Math.max(0, targetY + event.deltaY * scale),
+      );
+      event.preventDefault();
+      kickScroll();
+    },
+    { passive: false },
+  );
+
+  // Rolagem vinda de outra fonte (teclado, barra, touch): sincroniza o estado
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollRafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    },
+    { passive: true },
+  );
+
+  window.addEventListener("resize", () => {
+    targetY = Math.min(maxScrollY(), targetY);
+  });
+
+  // Links-âncora: anima até a seção com o mesmo sistema de inércia
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    link.addEventListener("click", (event) => {
+      const el = document.querySelector(hash);
+      if (!el) return;
+      event.preventDefault();
+      anchorJumpUntil = performance.now() + 1200;
+      targetY = Math.min(
+        maxScrollY(),
+        Math.max(0, el.getBoundingClientRect().top + window.scrollY - 84),
+      );
+      kickScroll();
+      history.replaceState(null, "", hash);
+    });
+  });
+}
