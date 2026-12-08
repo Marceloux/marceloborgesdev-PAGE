@@ -242,6 +242,7 @@ html.js-smooth {
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 82%);
   content: "";
   pointer-events: none;
+  opacity: calc(1 - var(--zoom-fade, 0));
 }
 
 /* Canvas do shader animado da página: fixo em tela cheia, atrás de
@@ -757,6 +758,28 @@ html.js-smooth {
   display: block;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(125, 180, 255, 0.16), transparent);
+}
+
+/* Zoom no mockup do hero ao rolar (estilo shader.se): o hero fica preso na
+   tela enquanto a rolagem amplia o card do navegador até preencher a
+   viewport, e depois dissolve para os serviços. Só com JS (html.js-zoom),
+   no desktop com mouse e sem movimento reduzido. */
+html.js-zoom .hero-pin {
+  height: calc(100svh + 130vh);
+}
+
+.hero.is-pinned {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+}
+
+/* Durante o zoom, as transições de entrada não podem atrasar o fade */
+.hero.is-zooming .reveal,
+.hero.is-zooming .scroll-hint {
+  transition: none;
 }
 
 .section {
