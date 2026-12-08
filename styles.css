@@ -782,24 +782,6 @@ html.js-zoom .hero-pin {
   transition: none;
 }
 
-/* Zoom no mockup no celular: sem pin e sem travar a rolagem de toque — o
-   zoom é guiado só pela posição do scroll (transform/opacity), com escala
-   final menor (~1,8–2,2×). Só com JS (html.js-zoom-mobile). Durante o zoom
-   o hero deixa o conteúdo vazar (o card ampliado passa da borda do hero) e
-   o card não intercepta toques, para nada ficar escondido ou não-clicável. */
-.hero.is-zooming-mobile {
-  overflow: visible;
-}
-
-.hero.is-zooming-mobile .browser-card {
-  pointer-events: none;
-}
-
-.hero.is-zooming-mobile .reveal,
-.hero.is-zooming-mobile .scroll-hint {
-  transition: none;
-}
-
 .section {
   position: relative;
   padding: 112px 0;
