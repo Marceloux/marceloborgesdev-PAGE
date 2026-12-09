@@ -14,6 +14,17 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
+// Foto do retrato: se a imagem falhar ao carregar, remove o elemento.
+// (Antes era um onerror inline no HTML; o teste de `complete` cobre o caso
+// de a imagem já ter falhado antes deste script rodar.)
+const portraitPhoto = document.querySelector(".portrait-card__photo");
+if (portraitPhoto) {
+  portraitPhoto.addEventListener("error", () => portraitPhoto.remove());
+  if (portraitPhoto.complete && portraitPhoto.naturalWidth === 0) {
+    portraitPhoto.remove();
+  }
+}
+
 const header = document.querySelector(".header");
 const heroEl = document.querySelector(".hero");
 const menuButton = document.querySelector(".menu-button");
@@ -275,11 +286,32 @@ window.__bibiResponder = bibiResponder;
     chatBody.scrollTop = chatBody.scrollHeight;
   };
 
+  // Renderiza a resposta fixa da Bibi como texto. O único link permitido é
+  // o botão fixo para o WhatsApp (URL constante, definida acima); nada vindo
+  // do usuário é interpretado como HTML.
+  const BIBI_LINK_MARKUP = `<a href="${BIBI_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">falar no WhatsApp</a>`;
+
+  const appendBibiText = (bubble, text) => {
+    String(text)
+      .split(BIBI_LINK_MARKUP)
+      .forEach((part, index, parts) => {
+        if (part) bubble.appendChild(document.createTextNode(part));
+        if (index < parts.length - 1) {
+          const link = document.createElement("a");
+          link.href = BIBI_WHATSAPP_URL;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "falar no WhatsApp";
+          bubble.appendChild(link);
+        }
+      });
+  };
+
   const addMessage = (text, who) => {
     const bubble = document.createElement("div");
     bubble.className = `chat-msg chat-msg--${who}`;
     if (who === "bibi") {
-      bubble.innerHTML = text;
+      appendBibiText(bubble, text);
     } else {
       bubble.textContent = text;
     }
@@ -291,7 +323,7 @@ window.__bibiResponder = bibiResponder;
   const bibiSay = (text) => {
     const typing = document.createElement("div");
     typing.className = "chat-msg chat-msg--bibi chat-msg--typing";
-    typing.innerHTML = "<i></i><i></i><i></i>";
+    for (let i = 0; i < 3; i++) typing.appendChild(document.createElement("i"));
     chatBody.appendChild(typing);
     scrollChat();
     clearTimeout(typingTimer);
