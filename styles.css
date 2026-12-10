@@ -2379,3 +2379,84 @@ html.js-zoom .hero-pin {
     height: 520px;
   }
 }
+
+/* Página de Política de Privacidade */
+.legal {
+  padding: 150px 0 90px;
+}
+
+.legal__back {
+  padding: 12px 18px;
+  border: 1px solid rgba(125, 180, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(47, 123, 255, 0.1);
+  color: #cfe4ff;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.legal__back:hover {
+  background: rgba(47, 123, 255, 0.22);
+  border-color: rgba(125, 180, 255, 0.55);
+}
+
+.legal__content {
+  max-width: 780px;
+}
+
+.legal__content h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.03em;
+}
+
+.legal__meta {
+  margin: 0 0 36px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legal__content h2 {
+  margin: 2.4rem 0 0.75rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.legal__content p,
+.legal__content li {
+  color: var(--muted-light);
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.legal__content p {
+  margin: 0 0 1rem;
+}
+
+.legal__content ul {
+  margin: 0.5rem 0 1rem 1.4rem;
+  padding: 0;
+}
+
+.legal__content li {
+  margin-bottom: 0.45rem;
+}
+
+.legal__content a {
+  color: var(--blue-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal__content strong {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .legal {
+    padding-top: 120px;
+  }
+}
