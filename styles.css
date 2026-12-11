@@ -2460,3 +2460,147 @@ html.js-zoom .hero-pin {
     padding-top: 120px;
   }
 }
+
+/* PROMOÇÃO DE NATAL — BIBI — anexar no FIM de styles.css.
+   Segue o visual do site: fundo escuro azul, painel verde da Bibi
+   (mesma identidade do .bibi-panel), selo dourado de Natal, sem imagens. */
+
+/* Promoção de Natal da Bibi */
+.section--promo {
+  padding-top: 70px;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(37, 211, 102, 0.1), transparent 22rem),
+    rgba(5, 10, 22, 0.72);
+}
+
+.promo-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 60px;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(37, 211, 102, 0.14), transparent 22rem),
+    linear-gradient(145deg, #0c100d, #080908);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.promo-panel__tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 210, 90, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 210, 90, 0.1);
+  color: #ffd25a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.promo-panel h2 {
+  max-width: 720px;
+  margin: 22px auto 0;
+  font-size: clamp(36px, 4.2vw, 57px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.promo-panel > p {
+  max-width: 640px;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.promo-panel__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 16px;
+  margin: 30px 0 0;
+}
+
+.promo-panel__old {
+  color: #7c8494;
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.promo-panel__new {
+  color: #fff;
+  font-size: clamp(44px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.promo-panel__label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.promo-panel__perks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 28px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promo-panel__perks li {
+  position: relative;
+  padding-left: 20px;
+  color: #b5bdcc;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.promo-panel__perks li::before {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 0 11px rgba(37, 211, 102, 0.45);
+  content: "";
+}
+
+.promo-panel__note {
+  margin: 16px 0 0;
+  color: #8b94a7;
+  font-size: 12px;
+}
+
+.promo-panel .button {
+  margin-top: 32px;
+}
+
+@media (max-width: 900px) {
+  .promo-panel {
+    padding: 48px 26px;
+    border-radius: 25px;
+  }
+}
+
+@media (max-width: 620px) {
+  .promo-panel h2 {
+    font-size: 37px;
+  }
+
+  .promo-panel > p {
+    font-size: 14px;
+  }
+
+  .promo-panel__new {
+    font-size: 48px;
+  }
+}
