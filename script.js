@@ -547,7 +547,7 @@ if (heroZoomEnabled && heroEl) {
       const p = clamp01(window.scrollY / pinRange);
       const z = smooth01(0, 0.7, p);
       const fade = clamp01(p / 0.3);
-      const out = smooth01(0.85, 1, p);
+      const out = smooth01(0.5, 0.95, p);
       const pinned = window.scrollY <= pinRelease;
       const gone = p >= 1;
 

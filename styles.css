@@ -781,6 +781,14 @@ html.js-zoom .hero-pin {
   visibility: hidden;
 }
 
+/* A seção logo depois do zoom (promoção) entra só com a rolagem, sem o
+   fade de entrada — senão ela demora a aparecer e sobra um vão vazio */
+#promocao-natal .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* Durante o zoom, as transições de entrada não podem atrasar o fade */
 .hero.is-zooming .reveal,
 .hero.is-zooming .scroll-hint {
