@@ -477,32 +477,46 @@ if (heroZoomEnabled && heroEl) {
   };
 
   let pinRange = 1;
+  let pinRelease = 1;
   let scaleMax = 1;
   let zoomTx = 0;
   let zoomTy = 0;
   let measured = false;
   let lastState = "";
+  // Texto do mockup (some no começo do zoom: ampliar letras rasteriza
+  // borrado; o quadro continua crescendo sem letras, limpo)
+  const cardTextEls = Array.from(
+    browserCard.querySelectorAll(".browser-card__top, .browser-card__body"),
+  );
 
   function measureZoom() {
-    // Mede com o hero no topo (estático em scroll 0 ou fixo durante o pin)
-    if (window.scrollY > pinRange) return;
     pinRange = Math.max(1, heroPin.offsetHeight - window.innerHeight);
-    const vr = heroVisual.getBoundingClientRect();
+    // Fim do pin: só quando a próxima seção chega ao topo da tela, para
+    // não sobrar um vão vazio nem um corte na troca de seção
+    pinRelease =
+      heroPin.getBoundingClientRect().top +
+      window.scrollY +
+      heroPin.offsetHeight;
     const cw = browserCard.offsetWidth;
     const ch = browserCard.offsetHeight;
+    scaleMax = Math.max(window.innerWidth / cw, window.innerHeight / ch);
+    // Centro do zoom só com o hero no topo (estático em scroll 0 ou fixo)
+    if (window.scrollY > pinRange) return;
+    const vr = heroVisual.getBoundingClientRect();
     const cx = vr.left + browserCard.offsetLeft + cw / 2;
     const cy = vr.top + browserCard.offsetTop + ch / 2;
-    scaleMax =
-      Math.max(window.innerWidth / cw, window.innerHeight / ch) * 1.06;
     zoomTx = window.innerWidth / 2 - cx;
     zoomTy = window.innerHeight / 2 - cy;
     measured = true;
   }
 
   function clearZoomStyles() {
-    heroEl.classList.remove("is-pinned", "is-zooming");
+    heroEl.classList.remove("is-pinned", "is-zooming", "is-gone");
     browserCard.style.transform = "";
     browserCard.style.opacity = "";
+    cardTextEls.forEach((el) => {
+      el.style.opacity = "";
+    });
     zoomFadeEls.forEach((el) => {
       el.style.opacity = "";
     });
@@ -529,12 +543,13 @@ if (heroZoomEnabled && heroEl) {
 
   function zoomTick() {
     if (document.documentElement.classList.contains("js-zoom")) {
-      if (!measured) measureZoom();
+      if (!measured && window.scrollY <= pinRange) measureZoom();
       const p = clamp01(window.scrollY / pinRange);
       const z = smooth01(0, 0.7, p);
       const fade = clamp01(p / 0.3);
       const out = smooth01(0.85, 1, p);
-      const pinned = window.scrollY <= pinRange;
+      const pinned = window.scrollY <= pinRelease;
+      const gone = p >= 1;
 
       const state = [
         p.toFixed(4),
@@ -542,12 +557,20 @@ if (heroZoomEnabled && heroEl) {
         fade.toFixed(4),
         out.toFixed(4),
         pinned,
+        gone,
       ].join("|");
       if (state !== lastState) {
         lastState = state;
         heroEl.classList.toggle("is-pinned", pinned);
         heroEl.classList.toggle("is-zooming", pinned && p > 0.005);
+        heroEl.classList.toggle("is-gone", gone);
         heroEl.style.setProperty("--zoom-fade", fade.toFixed(3));
+        // Texto do mockup some antes do zoom ficar grande: ampliar
+        // letras borra; o quadro segue crescendo limpo
+        const textFade = 1 - smooth01(0.08, 0.4, z);
+        cardTextEls.forEach((el) => {
+          el.style.opacity = textFade >= 1 ? "" : textFade.toFixed(3);
+        });
         if (z > 0) {
           browserCard.style.transform =
             `translate(${(zoomTx * z).toFixed(1)}px, ${(zoomTy * z).toFixed(1)}px) ` +

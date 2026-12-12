@@ -776,6 +776,11 @@ html.js-zoom .hero-pin {
   width: 100%;
 }
 
+/* Fim do zoom: hero totalmente apagado não bloqueia clique nem pinta nada */
+.hero.is-gone {
+  visibility: hidden;
+}
+
 /* Durante o zoom, as transições de entrada não podem atrasar o fade */
 .hero.is-zooming .reveal,
 .hero.is-zooming .scroll-hint {
