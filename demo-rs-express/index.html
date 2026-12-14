@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS Express Motoboys — Motofrete em Santo André e Grande SP</title>
+<meta name="description" content="Motofrete de documentos e malotes em Santo André e para toda a Grande SP. Peça sua coleta pelo WhatsApp com a mensagem já pronta.">
+<meta name="theme-color" content="#071224">
+<style>
+:root{
+  --navy:#071224; --navy2:#0b1c38; --card:#0e2247; --line:rgba(255,255,255,.12);
+  --orange:#ff6b1a; --orange2:#ffa31a; --green:#25d366; --text:#f4f7ff; --muted:#b9c6e4;
+  --radius:20px; --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;line-height:1.55}
+::selection{background:var(--orange);color:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,18,36,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px;font-size:1.12rem}
+.logo-badge{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--orange),var(--orange2));display:grid;place-items:center;font-size:1.25rem;box-shadow:0 8px 24px rgba(255,107,26,.45);transition:transform .25s var(--spring)}
+.logo:hover .logo-badge{transform:rotate(-8deg) scale(1.08)}
+.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:2.6px;color:var(--orange2)}
+.nav-links{display:flex;gap:26px;font-weight:600;color:var(--muted);font-size:.95rem}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#062b16;font-weight:800;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;box-shadow:0 12px 32px rgba(37,211,102,.35);transition:transform .18s var(--spring),box-shadow .18s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 40px rgba(37,211,102,.45)}
+.btn:active{transform:scale(.96,1.04)}
+.btn-nav{padding:10px 20px;font-size:.92rem}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange2)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* HERO */
+.hero{position:relative;padding:158px 0 84px;text-align:center;overflow:hidden;background:radial-gradient(900px 480px at 50% -10%,rgba(255,107,26,.28),transparent 60%),radial-gradient(800px 500px at 85% 30%,rgba(37,211,102,.14),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy))}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 80% 65% at 50% 38%,#000 30%,transparent 75%);pointer-events:none}
+.speed-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.speed-lines i{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--orange2),transparent);opacity:.55;animation:dash linear infinite}
+@keyframes dash{from{transform:translateX(-40vw)}to{transform:translateX(120vw)}}
+.hero-inner{position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,163,26,.5);color:var(--orange2);font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:999px;background:rgba(255,107,26,.1)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:0 0 0 7px rgba(37,211,102,0)}}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.04;font-weight:900;letter-spacing:-1px;margin:26px auto 18px;max-width:840px}
+h1 .hl{background:linear-gradient(92deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);max-width:640px;margin:0 auto 34px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.route-box{margin:56px auto 0;max-width:860px;background:rgba(14,34,71,.72);border:1px solid var(--line);border-radius:26px;padding:26px 26px 14px;box-shadow:0 30px 70px rgba(0,0,0,.45);will-change:transform}
+.route-labels{display:flex;justify-content:space-between;font-weight:800;font-size:.92rem;color:var(--muted);padding:0 4px}
+.route-labels b{color:#fff}
+.rise{animation:rise .8s var(--ease) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}.d5{animation-delay:.62s}
+
+/* SECTIONS */
+section{padding:88px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.kicker{color:var(--orange2);font-weight:800;letter-spacing:2.4px;font-size:.78rem;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:900;letter-spacing:-.6px;margin:12px 0 12px;line-height:1.12}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,var(--card),#0a1a36);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transform-style:preserve-3d;transition:border-color .25s,box-shadow .25s;will-change:transform}
+.card:hover{border-color:rgba(255,163,26,.65);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card .ico{width:58px;height:58px;border-radius:17px;background:rgba(255,107,26,.14);display:grid;place-items:center;font-size:1.7rem;margin-bottom:18px;transform:translateZ(34px)}
+.card h3{font-size:1.22rem;margin-bottom:8px;transform:translateZ(24px)}
+.card p{color:var(--muted);font-size:.97rem;transform:translateZ(16px)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius);padding:36px 28px 30px;text-align:center}
+.step .num{font-size:4.4rem;font-weight:900;line-height:1;background:linear-gradient(180deg,var(--orange2),rgba(255,107,26,.12));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin:14px 0 8px;font-size:1.25rem}
+.step p{color:var(--muted)}
+.step .arrow{position:absolute;right:-24px;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--orange);z-index:2;animation:nudge 1.8s var(--ease) infinite}
+@keyframes nudge{0%,100%{transform:translate(0,-50%)}50%{transform:translate(7px,-50%)}}
+@media(max-width:820px){.step .arrow{display:none}}
+
+/* FORM */
+.form-sec{background:radial-gradient(800px 460px at 15% 0%,rgba(37,211,102,.13),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2) 55%,var(--navy))}
+.form-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
+@media(max-width:900px){.form-grid{grid-template-columns:1fr}}
+.panel{background:linear-gradient(165deg,#10264e,#0a1a36);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.panel h3{font-size:1.45rem;margin-bottom:6px}
+.panel .hint{color:var(--muted);font-size:.95rem;margin-bottom:24px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+input[type=text]{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:#fff;font-size:1rem;outline:none;transition:border-color .2s,background .2s,transform .2s}
+input[type=text]:focus{border-color:var(--orange);background:rgba(255,107,26,.07)}
+input::placeholder{color:#7e8fb5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;text-align:center;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-weight:700;color:var(--muted);transition:all .22s var(--spring);background:rgba(255,255,255,.04)}
+.seg input:checked+label{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#2a1200;border-color:transparent;transform:scale(1.03)}
+.btn-big{width:100%;justify-content:center;padding:18px;font-size:1.08rem;margin-top:6px}
+.phone{background:#0b141a;border:1px solid var(--line);border-radius:30px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.5);position:sticky;top:92px}
+.phone-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange2));display:grid;place-items:center;font-weight:900;color:#2a1200}
+.phone-head b{display:block}
+.phone-head span{color:var(--green);font-size:.82rem}
+.bubble{background:#005c4b;color:#e7ffdb;border-radius:16px 16px 4px 16px;padding:15px 17px;font-size:.96rem;white-space:pre-wrap;word-break:break-word;min-height:150px;transition:transform .25s var(--spring)}
+.bubble.pop{transform:scale(1.015)}
+.bubble .ph{color:rgba(231,255,219,.55)}
+.phone-note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:14px}
+
+/* AREA + FAQ */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+@media(max-width:860px){.area{grid-template-columns:1fr}}
+.map-box{background:linear-gradient(160deg,var(--card),#0a1a36);border:1px solid var(--line);border-radius:26px;padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:9px 16px;border-radius:999px;font-weight:600;font-size:.92rem;transition:all .2s var(--spring)}
+.chip:hover{border-color:var(--orange);color:var(--orange2);transform:translateY(-2px)}
+.faq{max-width:760px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;background:rgba(255,255,255,.03);transition:border-color .2s}
+details[open]{border-color:rgba(255,163,26,.55)}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--orange);transition:transform .3s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px}
+.final{text-align:center;background:radial-gradient(700px 380px at 50% 110%,rgba(255,107,26,.3),transparent 65%)}
+footer{border-top:1px solid var(--line);padding:36px 0 110px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .demo{margin-top:10px;font-size:.8rem;opacity:.75}
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:1.8rem;box-shadow:0 16px 38px rgba(37,211,102,.5);transition:transform .22s var(--spring)}
+.float-wa:hover{transform:scale(1.12) rotate(-6deg)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.rise,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo"><span class="logo-badge">🏍️</span><span>RS EXPRESS<small>MOTOBOYS</small></span></a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#pedir">Pedir coleta</a><a href="#area">Área atendida</a>
+    </nav>
+    <a class="btn btn-nav" href="#pedir">Pedir coleta</a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="grid-bg"></div>
+    <div class="speed-lines" id="speedLines" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="pill rise d1"><span class="dot"></span> Santo André → toda a Grande SP</span>
+      <h1 class="rise d2">Seu documento entregue <span class="hl">sem você sair do lugar</span></h1>
+      <p class="sub rise d3">Motofrete de documentos e malotes com coleta rápida e entrega confirmada. Você pede em menos de um minuto, direto pelo WhatsApp.</p>
+      <div class="hero-ctas rise d4">
+        <a class="btn" href="#pedir">🏍️ Pedir coleta no WhatsApp</a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+
+      <div class="route-box rise d5" id="routeBox" aria-hidden="true">
+        <div class="route-labels"><span>📍 <b>Santo André</b></span><span><b>Grande SP</b> 🏁</span></div>
+        <svg viewBox="0 0 800 190" width="100%" role="img" aria-label="Rota animada de Santo André para a Grande SP">
+          <defs>
+            <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#25d366"/><stop offset="1" stop-color="#ffa31a"/></linearGradient>
+          </defs>
+          <path d="M40 150 C 200 40, 330 185, 470 95 S 700 45, 760 80" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10" stroke-linecap="round"/>
+          <path id="routePath" d="M40 150 C 200 40, 330 185, 470 95 S 700 45, 760 80" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12"/>
+          <circle cx="40" cy="150" r="11" fill="#25d366" stroke="#071224" stroke-width="4"/>
+          <circle cx="760" cy="80" r="11" fill="#ffa31a" stroke="#071224" stroke-width="4"/>
+          <g id="bike"><text font-size="40" text-anchor="middle" dy="14">🏍️</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Serviços</span>
+        <h2>O que a RS Express leva pra você</h2>
+        <p>Do envelope urgente ao malote da empresa: coleta e entrega com cuidado e confirmação.</p>
+      </div>
+      <div class="cards" id="cards">
+        <article class="card reveal"><div class="ico">📄</div><h3>Documentos</h3><p>Contratos, papéis e envelopes com coleta e entrega no mesmo dia, conforme a rota.</p></article>
+        <article class="card reveal"><div class="ico">👜</div><h3>Malotes</h3><p>Malotes entre matriz, filiais e clientes, com rotina programada ou avulsa.</p></article>
+        <article class="card reveal"><div class="ico">🏦</div><h3>Bancário</h3><p>Entregas e retiradas em bancos, com discrição e registro de quem recebeu.</p></article>
+        <article class="card reveal"><div class="ico">⚖️</div><h3>Cartório</h3><p>Protocolos, certidões e documentos de cartório sem você enfrentar a fila.</p></article>
+        <article class="card reveal"><div class="ico">📮</div><h3>Correios</h3><p>Postagens e retiradas nos Correios, com o comprovante de volta pra você.</p></article>
+        <article class="card reveal"><div class="ico">⚡</div><h3>Entrega rápida</h3><p>Precisa pra hoje? Chama no WhatsApp e consulte a disponibilidade da rota.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Como funciona</span>
+        <h2>Três passos e pronto</h2>
+        <p>Sem cadastro, sem aplicativo. Tudo pelo WhatsApp que você já usa.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">1</div><h3>Você pede</h3><p>Preenche o pedido aqui embaixo e a mensagem já chega pronta no WhatsApp da RS Express.</p><span class="arrow">➜</span></div>
+        <div class="step reveal"><div class="num">2</div><h3>Motoboy coleta</h3><p>O motoboy passa no endereço de coleta e segue direto para o destino.</p><span class="arrow">➜</span></div>
+        <div class="step reveal"><div class="num">3</div><h3>Entrega confirmada</h3><p>Você recebe a confirmação de quem recebeu, sem precisar ficar ligando atrás.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <section id="pedir" class="form-sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Pedir coleta</span>
+        <h2>Monte seu pedido em 1 minuto</h2>
+        <p>Preencha e veja a mensagem se montar na hora. Ao enviar, ela abre pronta no WhatsApp — é só apertar enviar.</p>
+      </div>
+      <div class="form-grid">
+        <form class="panel reveal" id="orderForm" autocomplete="on">
+          <h3>Pedido de coleta</h3>
+          <p class="hint">Valor sob consulta: a RS Express confirma o preço no WhatsApp antes de sair.</p>
+          <div class="field">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" placeholder="Ex.: Maria Silva" autocomplete="name">
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="coleta">Endereço de coleta</label>
+              <input type="text" id="coleta" placeholder="Rua, número, bairro, cidade">
+            </div>
+            <div class="field">
+              <label for="entrega">Endereço de entrega</label>
+              <input type="text" id="entrega" placeholder="Rua, número, bairro, cidade">
+            </div>
+          </div>
+          <div class="field">
+            <label for="item">O que vai transportar?</label>
+            <input type="text" id="item" placeholder="Ex.: envelope com contrato, malote, caixa pequena">
+          </div>
+          <div class="field">
+            <label>Urgência</label>
+            <div class="seg">
+              <span><input type="radio" name="urgencia" id="urg-hoje" value="Hoje" checked><label for="urg-hoje">⚡ Hoje</label></span>
+              <span><input type="radio" name="urgencia" id="urg-amanha" value="Amanhã"><label for="urg-amanha">📅 Amanhã</label></span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-big">Enviar pedido no WhatsApp ➜</button>
+        </form>
+
+        <div class="phone reveal" aria-live="polite">
+          <div class="phone-head">
+            <div class="avatar">RS</div>
+            <div><b>RS Express Motoboys</b><span>online agora</span></div>
+          </div>
+          <div class="bubble" id="preview"></div>
+          <p class="phone-note">É assim que sua mensagem chega: organizada, sem você digitar tudo na mão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREA -->
+  <section id="area" style="padding-top:10px">
+    <div class="wrap area">
+      <div class="reveal">
+        <span class="kicker">Área atendida</span>
+        <h2>De Santo André pra toda a Grande SP</h2>
+        <p style="color:var(--muted);font-size:1.05rem">Base em Santo André e rotas para o ABC e a capital. Não achou sua cidade? Chama no WhatsApp e consulte a rota.</p>
+        <div class="chips">
+          <span class="chip">Santo André</span><span class="chip">São Bernardo do Campo</span><span class="chip">São Caetano do Sul</span>
+          <span class="chip">Diadema</span><span class="chip">Mauá</span><span class="chip">São Paulo</span><span class="chip">Grande SP</span>
+        </div>
+      </div>
+      <div class="map-box reveal" aria-hidden="true">
+        <svg viewBox="0 0 520 360" width="100%">
+          <defs><radialGradient id="mg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="rgba(255,107,26,.35)"/><stop offset="1" stop-color="rgba(255,107,26,0)"/></radialGradient></defs>
+          <rect width="520" height="360" rx="18" fill="#0a1a36"/>
+          <circle cx="260" cy="180" r="190" fill="url(#mg)"/>
+          <g stroke="rgba(255,255,255,.1)" stroke-width="2">
+            <path d="M0 90 H520 M0 180 H520 M0 270 H520 M110 0 V360 M260 0 V360 M410 0 V360"/>
+          </g>
+          <path d="M90 290 C 180 200, 240 250, 300 165 S 420 90, 455 70" fill="none" stroke="#ffa31a" stroke-width="4" stroke-dasharray="9 11" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" from="200" to="0" dur="6s" repeatCount="indefinite"/>
+          </path>
+          <g font-family="inherit" font-size="15" font-weight="700" fill="#f4f7ff">
+            <circle cx="260" cy="205" r="12" fill="#ff6b1a" stroke="#071224" stroke-width="4"/>
+            <text x="260" y="245" text-anchor="middle">Santo André</text>
+            <circle cx="120" cy="120" r="8" fill="#25d366"/><text x="120" y="100" text-anchor="middle">São Paulo</text>
+            <circle cx="405" cy="255" r="8" fill="#25d366"/><text x="405" y="290" text-anchor="middle">ABC</text>
+            <circle cx="455" cy="70" r="8" fill="#ffa31a"/><text x="440" y="50" text-anchor="middle">Grande SP</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Dúvidas frequentes</span>
+        <h2>Antes de pedir</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>Quanto custa uma coleta?</summary><p>O valor depende da distância e da urgência. Monte o pedido aqui na página e a RS Express confirma o preço no WhatsApp antes de sair — sem surpresa.</p></details>
+        <details class="reveal"><summary>Vocês atendem fora de Santo André?</summary><p>Sim: Santo André, todo o ABC e a Grande SP. Para outra cidade, consulte a rota pelo WhatsApp.</p></details>
+        <details class="reveal"><summary>Como sei que foi entregue?</summary><p>Você recebe a confirmação da entrega pelo WhatsApp, com o nome de quem recebeu.</p></details>
+        <details class="reveal"><summary>Dá pra programar coletas recorrentes?</summary><p>Dá. Malotes e rotinas de empresa podem ser programados — combine os dias e horários pelo WhatsApp.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" style="padding-top:20px">
+    <div class="wrap reveal">
+      <h2>Precisa entregar hoje?</h2>
+      <p style="color:var(--muted);max-width:520px;margin:0 auto 30px;font-size:1.08rem">Monte o pedido e a mensagem chega pronta no WhatsApp da RS Express. Rápido pra você, organizado pra eles.</p>
+      <a class="btn" href="#pedir" style="font-size:1.08rem;padding:17px 34px">🏍️ Pedir coleta agora</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">RS Express Motoboys</b> · Motofrete em Santo André e Grande SP<br>
+    WhatsApp (11) 98770-6933 · Valor sob consulta
+    <div class="demo">Página de demonstração criada para apresentação. Não é o site oficial da empresa.</div>
+  </div>
+</footer>
+
+<a class="float-wa" href="#pedir" aria-label="Pedir coleta no WhatsApp">💬</a>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "5511987706933";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Linhas de velocidade do hero */
+  var lines = document.getElementById("speedLines");
+  if (lines && !reduced) {
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement("i");
+      s.style.top = (6 + Math.random() * 80) + "%";
+      s.style.left = "0";
+      s.style.width = (70 + Math.random() * 160) + "px";
+      s.style.animationDuration = (2.6 + Math.random() * 3.4) + "s";
+      s.style.animationDelay = (-Math.random() * 5) + "s";
+      lines.appendChild(s);
+    }
+  }
+
+  /* Moto percorrendo a rota em arco */
+  var path = document.getElementById("routePath"), bike = document.getElementById("bike");
+  if (path && bike) {
+    var len = path.getTotalLength(), t0 = null;
+    var place = function(p){
+      var pt = path.getPointAtLength(p * len);
+      var pt2 = path.getPointAtLength(Math.min(len, p * len + 2));
+      var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+      var flip = Math.cos(ang * Math.PI / 180) < 0 ? -1 : 1;
+      bike.setAttribute("transform", "translate(" + pt.x + "," + (pt.y - 16) + ") scale(" + flip + ",1)");
+    };
+    if (reduced) { place(0.55); }
+    else {
+      var tick = function(ts){
+        if (!t0) t0 = ts;
+        var cycle = ((ts - t0) % 9000) / 9000;               /* ida e volta em 9s */
+        var p = cycle < 0.5 ? cycle * 2 : 2 - cycle * 2;       /* ping-pong */
+        p = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; /* slow in, slow out */
+        place(0.02 + p * 0.96);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
+
+  /* Parallax leve do cartão da rota com o mouse */
+  var routeBox = document.getElementById("routeBox");
+  if (routeBox && !reduced && window.matchMedia("(hover:hover)").matches) {
+    document.querySelector(".hero").addEventListener("mousemove", function(e){
+      var x = (e.clientX / window.innerWidth - 0.5) * 10;
+      var y = (e.clientY / window.innerHeight - 0.5) * 7;
+      routeBox.style.transform = "translate(" + x + "px," + y + "px)";
+    });
+  }
+
+  /* Reveal com stagger */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll(".reveal").forEach(function(el, idx){
+    el.style.transitionDelay = ((idx % 3) * 0.12) + "s";
+    io.observe(el);
+  });
+
+  /* Tilt 3D nos cartões de serviço */
+  if (!reduced && window.matchMedia("(hover:hover)").matches) {
+    document.querySelectorAll(".card").forEach(function(card){
+      card.addEventListener("mousemove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(800px) rotateY(" + (x * 12) + "deg) rotateX(" + (-y * 12) + "deg) translateY(-5px)";
+      });
+      card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  /* Formulário -> mensagem pronta no WhatsApp */
+  var fields = { nome: "nome", coleta: "coleta", entrega: "entrega", item: "item" };
+  var preview = document.getElementById("preview");
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function urgencia(){ return document.querySelector("input[name=urgencia]:checked").value; }
+  function buildMessage(){
+    var nome = val("nome"), coleta = val("coleta"), entrega = val("entrega"), item = val("item");
+    var linesMsg = ["Olá, RS Express! Quero pedir uma coleta 🏍️", ""];
+    if (nome) linesMsg.push("Nome: " + nome);
+    linesMsg.push("Coleta: " + (coleta || "—"));
+    linesMsg.push("Entrega: " + (entrega || "—"));
+    linesMsg.push("O que vai: " + (item || "—"));
+    linesMsg.push("Urgência: " + urgencia());
+    linesMsg.push("", "Pode me passar o valor e o prazo?");
+    return linesMsg.join("\n");
+  }
+  function renderPreview(){
+    preview.textContent = buildMessage();
+    preview.classList.add("pop");
+    setTimeout(function(){ preview.classList.remove("pop"); }, 160);
+  }
+  ["nome","coleta","entrega","item"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", renderPreview);
+  });
+  document.querySelectorAll("input[name=urgencia]").forEach(function(r){
+    r.addEventListener("change", renderPreview);
+  });
+  renderPreview();
+
+  document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var missing = ["coleta","entrega"].filter(function(id){ return !val(id); });
+    if (missing.length) {
+      var el = document.getElementById(missing[0]);
+      el.focus();
+      el.style.borderColor = "#ff5252";
+      setTimeout(function(){ el.style.borderColor = ""; }, 1600);
+      return;
+    }
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage()), "_blank");
+  });
+})();
+</script>
+</body>
+</html>
