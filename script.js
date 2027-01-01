@@ -227,7 +227,7 @@ function bibiResponder(rawText, state) {
     return {
       state,
       reply:
-        "A Bibi custa R$ 147/mês + R$ 497 de implantação (uma única vez).\n\nE tem o piloto de Natal: R$ 97/mês para os 3 primeiros clientes. Quer garantir uma vaga?",
+        "A Bibi custa R$ 147/mês + R$ 497 de implantação (uma única vez).\n\nQuer que eu te mostre como ela atenderia aí antes de você decidir?",
     };
   }
 
